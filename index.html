@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buycollection — Outfit Store Bekasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CHANGELOG
+   v1 – Initial build (dark, Syne font, sage dominant)
+   v2 – Sage grey dominant bg, minimal cream
+   v3 – Dark mode Gen Z, Syne font, mobile menu
+   v4 – Soft dark aesthetic, Cormorant+DM Sans (restored),
+         tagline "Jangan Lupa Self Reward", Bess/BesBuy branding,
+         @buy.ofc premium tab, login dashboard, vibe sesuai IG
+   v5 – Light "white" sections selang-seling agar tidak terlalu
+         gelap; tagline SELF REWARD besar & jelas di hero;
+         section PROMO HARI INI dengan countdown editable;
+         gambar produk random preview editable via dashboard
+============================================================ */
+
+:root {
+  --sage:  #C5C7BC;
+  --mist:  #DEDED1;
+  --taupe: #B6AE9F;
+  --cream: #FBF3D1;
+
+  --bg:    #13130F;
+  --bg2:   #1A1A16;
+  --bg3:   #222220;
+  --card:  #272724;
+  --line:  rgba(197,199,188,0.1);
+  --line2: rgba(197,199,188,0.06);
+
+  --t1: #ECEAE3;
+  --t2: #9B9A92;
+  --t3: #5E5D56;
+
+  --wa:    #25D366;
+  --gold:  #D4AF72;
+
+  /* v5 — light section tokens */
+  --light-bg:   #F5F4EF;
+  --light-bg2:  #EEECEA;
+  --light-card: #FFFFFF;
+  --light-t1:   #1A1916;
+  --light-t2:   #5A5850;
+  --light-t3:   #9A9890;
+  --light-line: rgba(46,43,39,0.1);
+}
+
+/* ── LIGHT SECTION OVERRIDES ── */
+.light-sec { background: var(--light-bg); color: var(--light-t1); }
+.light-sec .sl  { color: var(--taupe); }
+.light-sec .sh  { color: var(--light-t1); }
+.light-sec .sh em { color: var(--taupe); }
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--t1);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 4px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%;
+  background: rgba(19,19,15,0.85);
+  backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--line);
+  animation: navIn .5s ease both;
+}
+@keyframes navIn { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem; font-weight: 700; letter-spacing: -.3px;
+  color: var(--t1);
+}
+.logo span { color: var(--sage); font-style: italic; }
+
+.nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+.nav-links a {
+  font-size: .78rem; font-weight: 500; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--t3); text-decoration: none;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--t1); }
+
+.nav-right { display: flex; align-items: center; gap: 10px; }
+
+.nav-login {
+  font-size: .75rem; font-weight: 600; letter-spacing: .06em;
+  color: var(--t2); text-decoration: none;
+  padding: 7px 14px; border-radius: 100px;
+  border: 1px solid var(--line);
+  transition: all .2s;
+}
+.nav-login:hover { border-color: var(--sage); color: var(--sage); }
+
+.nav-wa {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--wa); color: #fff;
+  text-decoration: none; font-size: .78rem; font-weight: 600;
+  padding: 8px 16px; border-radius: 100px;
+  transition: opacity .2s, transform .15s;
+}
+.nav-wa:hover { opacity: .88; transform: scale(.97); }
+
+/* hamburger */
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; padding: 4px; background: none; border: none;
+}
+.hamburger span {
+  display: block; width: 21px; height: 1.5px;
+  background: var(--t1); border-radius: 2px; transition: all .3s;
+}
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4.5px, 4.5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4.5px, -4.5px); }
+
+/* mobile menu */
+.mobile-menu {
+  display: none; position: fixed;
+  top: 60px; left: 0; right: 0; bottom: 0;
+  background: var(--bg); z-index: 190;
+  flex-direction: column; padding: 40px 6%; gap: 6px;
+  border-top: 1px solid var(--line);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 700; font-style: italic;
+  color: var(--t2); text-decoration: none; padding: 8px 0;
+  border-bottom: 1px solid var(--line2);
+  transition: color .2s;
+}
+.mobile-menu a:hover { color: var(--t1); }
+.mobile-menu .m-wa {
+  margin-top: 28px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--wa); color: #fff;
+  font-family: 'DM Sans', sans-serif; font-size: .95rem; font-weight: 600;
+  padding: 15px; border-radius: 12px; text-decoration: none;
+  border: none;
+}
+.mobile-menu .m-login {
+  display: flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--t2);
+  font-family: 'DM Sans', sans-serif; font-size: .88rem; font-weight: 500;
+  padding: 12px; border-radius: 12px; text-decoration: none;
+  border: 1px solid var(--line); margin-top: 8px;
+}
+
+/* ── HERO ── */
+.hero {
+  height: 100svh; min-height: 600px; max-height: 900px;
+  padding-top: 60px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  position: relative; overflow: hidden;
+}
+
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 40px 4% 40px 8%;
+  overflow: hidden;
+}
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 14px; animation: fadeUp .7s ease .1s both;
+}
+.live-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--wa); flex-shrink: 0;
+  animation: livePulse 2s infinite;
+}
+@keyframes livePulse { 0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)} 60%{box-shadow:0 0 0 6px rgba(37,211,102,0)} }
+.hero-eyebrow span {
+  font-size: .73rem; font-weight: 500; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--t3);
+}
+
+.hero-h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 3.8vw, 4.2rem);
+  font-weight: 700; line-height: .98; letter-spacing: -1.5px;
+  color: var(--t1);
+  animation: fadeUp .7s ease .2s both;
+}
+.hero-h1 em { font-style: italic; color: var(--sage); }
+
+.hero-tagline {
+  margin-top: 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+  font-style: italic; font-weight: 700;
+  color: var(--t1);
+  letter-spacing: -.3px; line-height: 1.2;
+  animation: fadeUp .7s ease .28s both;
+}
+.hero-tagline .sr-accent {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--sage), var(--mist));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-tagline .sr-small {
+  display: block; font-size: .55em; font-style: normal;
+  font-weight: 400; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--t3); -webkit-text-fill-color: var(--t3);
+  margin-bottom: 3px;
+}
+
+/* ── PROMO SECTION ── */
+.promo-sec {
+  padding: 72px 8%; background: var(--light-bg);
+  border-top: 1px solid var(--light-line); border-bottom: 1px solid var(--light-line);
+}
+.promo-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+}
+.promo-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.promo-img-wrap {
+  border-radius: 14px; overflow: hidden; aspect-ratio: 3/4;
+  background: var(--light-bg2);
+  position: relative; cursor: pointer; transition: transform .25s;
+}
+.promo-img-wrap:hover { transform: scale(1.02); }
+.promo-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .4s;
+}
+.promo-img-wrap:hover img { transform: scale(1.05); }
+.promo-img-edit {
+  position: absolute; bottom: 8px; right: 8px;
+  background: rgba(0,0,0,.55); backdrop-filter: blur(6px);
+  color: #fff; font-size: .62rem; font-weight: 600;
+  padding: 4px 9px; border-radius: 100px; opacity: 0;
+  transition: opacity .2s; pointer-events: none;
+}
+.admin-mode .promo-img-wrap:hover .promo-img-edit { opacity: 1; pointer-events: all; }
+.promo-img-wrap.featured { grid-column: span 2; aspect-ratio: 16/9; }
+
+.promo-info { color: var(--light-t1); }
+.promo-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: #ff4d4d; color: #fff;
+  font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  padding: 5px 13px; border-radius: 100px; margin-bottom: 18px;
+}
+.promo-badge-dot { width: 6px; height: 6px; background: rgba(255,255,255,.8); border-radius: 50%; animation: livePulse 1.5s infinite; }
+.promo-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 700;
+  line-height: 1.1; color: var(--light-t1); margin-bottom: 12px;
+}
+.promo-title em { font-style: italic; color: var(--taupe); }
+.promo-desc { font-size: .9rem; color: var(--light-t2); line-height: 1.85; margin-bottom: 28px; }
+.promo-desc .promo-desc-edit { display: none; }
+.admin-mode .promo-desc .promo-desc-edit {
+  display: inline; font-size: .7rem; color: var(--taupe);
+  cursor: pointer; margin-left: 6px; text-decoration: underline dotted;
+}
+
+/* countdown */
+.countdown-wrap { margin-bottom: 0; }
+.countdown-label {
+  font-size: .62rem; font-weight: 600; letter-spacing: .15em;
+  text-transform: uppercase; color: var(--light-t3); margin-bottom: 7px;
+}
+.countdown {
+  display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+}
+.cd-unit {
+  text-align: center;
+  background: var(--light-card);
+  border: 1px solid var(--light-line);
+  border-radius: 9px; padding: 8px 10px; min-width: 50px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.04);
+}
+.cd-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 700; line-height: 1;
+  color: var(--light-t1);
+}
+.cd-lbl { font-size: .56rem; color: var(--light-t3); margin-top: 2px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
+.cd-sep { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: var(--light-t3); padding-bottom: 4px; }
+
+.promo-expired {
+  display: none; align-items: center; gap: 8px;
+  background: rgba(255,77,77,.08); border: 1px solid rgba(255,77,77,.2);
+  color: #c0392b; font-size: .84rem; font-weight: 600;
+  padding: 10px 16px; border-radius: 10px; margin-bottom: 20px;
+}
+.promo-expired.show { display: flex; }
+
+.promo-status {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: .78rem; font-weight: 600; padding: 6px 13px;
+  border-radius: 100px; margin-bottom: 20px;
+}
+.promo-status.active  { background: rgba(37,211,102,.1); color: #1a9a52; }
+.promo-status.inactive { background: rgba(158,158,158,.1); color: var(--light-t3); }
+.promo-status-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+.btn-promo-wa {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--wa); color: #fff; text-decoration: none;
+  font-size: .82rem; font-weight: 600;
+  padding: 10px 20px; border-radius: 100px;
+  transition: all .2s; box-shadow: 0 3px 12px rgba(37,211,102,.25);
+  width: fit-content;
+}
+.btn-promo-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,.35); }
+
+.hero-desc {
+  margin-top: 12px; max-width: 360px;
+  font-size: .84rem; color: var(--t2); line-height: 1.8;
+  animation: fadeUp .7s ease .35s both;
+}
+
+.hero-btns {
+  margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;
+  animation: fadeUp .7s ease .42s both;
+}
+
+.btn-wa {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--wa); color: #fff; text-decoration: none;
+  font-size: .84rem; font-weight: 600;
+  padding: 11px 22px; border-radius: 100px;
+  transition: all .2s; box-shadow: 0 0 0 0 rgba(37,211,102,.4);
+}
+.btn-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,.35); }
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--t1); text-decoration: none;
+  font-size: .84rem; font-weight: 500;
+  padding: 11px 22px; border-radius: 100px;
+  border: 1px solid var(--line); transition: all .2s;
+}
+.btn-outline:hover { background: var(--bg3); border-color: var(--t3); }
+
+.hero-stats {
+  margin-top: 28px; display: flex; gap: 0;
+  animation: fadeUp .7s ease .5s both;
+}
+.stat { padding-right: 24px; border-right: 1px solid var(--line); margin-right: 24px; }
+.stat:last-child { border: none; margin: 0; padding: 0; }
+.stat-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 700; letter-spacing: -1px;
+  color: var(--t1); line-height: 1;
+}
+.stat-l { font-size: .68rem; color: var(--t3); margin-top: 3px; font-weight: 400; }
+
+/* hero right = promo card */
+.hero-promo {
+  background: var(--bg2);
+  border-left: 1px solid var(--line);
+  overflow-y: auto;
+  display: flex;
+  align-items: stretch;
+  /* hide scrollbar but allow scroll */
+  scrollbar-width: none;
+}
+.hero-promo::-webkit-scrollbar { display: none; }
+
+.hp-inner {
+  padding: 32px 36px 32px 36px;
+  display: flex; flex-direction: column; gap: 12px;
+  width: 100%;
+}
+.hp-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: #ff4d4d; color: #fff;
+  font-size: .64rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 100px; width: fit-content;
+}
+.hp-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.3rem, 2vw, 2rem);
+  font-weight: 700; line-height: 1.1;
+  color: var(--t1); margin: 0;
+}
+.hp-title em { font-style: italic; color: var(--sage); }
+
+/* photo grid */
+.hp-imgs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  border-radius: 12px; overflow: hidden;
+  flex-shrink: 0;
+}
+.hp-img-wrap {
+  position: relative; overflow: hidden;
+  cursor: default;
+}
+.hp-featured {
+  grid-column: 1 / -1;
+  aspect-ratio: 16/6;
+}
+.hp-img-wrap:not(.hp-featured) { aspect-ratio: 16/9; }
+.hp-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .4s ease;
+  display: block;
+}
+.hp-img-wrap:hover img { transform: scale(1.04); }
+.admin-mode .hp-img-wrap { cursor: pointer; }
+.admin-mode .hp-img-wrap:hover .promo-img-edit { opacity: 1; pointer-events: all; }
+
+.hp-desc {
+  font-size: .8rem; color: var(--t2); line-height: 1.7; margin: 0;
+}
+.hp-footer { display: flex; flex-direction: column; gap: 10px; }
+
+/* ── TICKER ── */
+.ticker { overflow: hidden; background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; white-space: nowrap; }
+.ticker-t { display: inline-flex; animation: tick 28s linear infinite; }
+.ticker-t span { font-size: .7rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--t3); padding: 0 24px; }
+.ticker-t .tc { color: var(--sage); padding: 0; }
+@keyframes tick { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── SECTION HELPERS ── */
+.sec { position: relative; z-index: 1; }
+.sl { font-size: .66rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--t3); margin-bottom: 10px; }
+.sh { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.9rem, 2.8vw, 2.7rem); font-weight: 700; letter-spacing: -.5px; line-height: 1.1; color: var(--t1); }
+.sh em { font-style: italic; color: var(--sage); }
+
+/* ── ABOUT ── */
+.about { padding: 100px 8%; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; background: var(--light-bg); }
+.about-body { margin-top: 18px; font-size: .92rem; color: var(--light-t2); line-height: 1.9; max-width: 440px; }
+
+.feat-list { margin-top: 32px; display: flex; flex-direction: column; }
+.feat {
+  display: flex; align-items: center; gap: 14px;
+  padding: 15px 0; border-bottom: 1px solid rgba(46,43,39,.07);
+  transition: all .2s; cursor: default;
+}
+.feat:first-child { border-top: 1px solid rgba(46,43,39,.07); }
+.feat:hover .feat-t { color: var(--sage); }
+.feat:hover .feat-arr { transform: translateX(4px); color: var(--sage); }
+.feat-num { font-size: .68rem; font-weight: 600; color: var(--taupe); width: 22px; flex-shrink: 0; }
+.feat-body { flex: 1; }
+.feat-t { font-size: .88rem; font-weight: 600; color: var(--light-t1); margin-bottom: 2px; transition: color .2s; }
+.feat-d { font-size: .76rem; color: var(--light-t3); line-height: 1.5; }
+.feat-arr { font-size: .82rem; color: var(--light-t3); transition: all .2s; }
+
+.about-vis {
+  aspect-ratio: 4/5; border-radius: 20px;
+  background: var(--light-bg2); border: 1px solid var(--light-line);
+  position: relative; overflow: hidden;
+}
+.vis-grid {
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(46,43,39,.05) 0, rgba(46,43,39,.05) 1px, transparent 1px, transparent 40px),
+    repeating-linear-gradient(90deg, rgba(46,43,39,.05) 0, rgba(46,43,39,.05) 1px, transparent 1px, transparent 40px);
+}
+.vis-glow {
+  position: absolute; width: 260px; height: 260px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(182,174,159,.2) 0%, transparent 70%);
+  top: 15%; left: 50%; transform: translateX(-50%);
+}
+.vis-tagline {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  text-align: center; width: 80%;
+}
+.vis-tagline-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem); font-style: italic; font-weight: 700;
+  color: rgba(46,43,39,.18); line-height: 1.3; user-select: none;
+}
+.vis-card {
+  position: absolute; bottom: 20px; left: 18px; right: 18px;
+  background: rgba(255,255,255,.92); backdrop-filter: blur(12px);
+  border: 1px solid rgba(46,43,39,.08); border-radius: 14px; padding: 16px 18px;
+}
+.vis-card-n { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 700; color: var(--light-t1); margin-bottom: 3px; }
+.vis-card-s { font-size: .75rem; color: var(--light-t2); }
+.vis-card-l { display: flex; align-items: center; gap: 5px; margin-top: 8px; font-size: .7rem; font-weight: 600; color: var(--taupe); }
+.vis-badge {
+  position: absolute; top: 18px; right: 18px;
+  background: rgba(255,255,255,.9); border: 1px solid rgba(46,43,39,.1);
+  border-radius: 100px; padding: 5px 11px;
+  font-size: .66rem; font-weight: 600; color: var(--taupe); letter-spacing: .06em;
+}
+
+/* ── ACCOUNTS TAB ── */
+.accounts { padding: 80px 8%; background: var(--bg2); }
+.accounts-head { margin-bottom: 40px; }
+.accounts-desc { margin-top: 10px; font-size: .9rem; color: var(--t2); max-width: 440px; line-height: 1.8; }
+
+.acc-tabs { display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+.acc-tab {
+  display: flex; align-items: center; gap: 7px;
+  padding: 9px 18px; border-radius: 100px;
+  font-size: .8rem; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--line); color: var(--t3);
+  background: transparent; transition: all .2s;
+}
+.acc-tab:hover { border-color: var(--sage); color: var(--t1); }
+.acc-tab.active { background: var(--t1); color: var(--bg); border-color: var(--t1); }
+.acc-tab.premium.active { background: linear-gradient(135deg, var(--gold), #c49a52); color: #fff; border-color: transparent; }
+.acc-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+.acc-panels { position: relative; }
+.acc-panel { display: none; }
+.acc-panel.active { display: block; }
+
+/* main account grid */
+.acc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.acc-card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 16px; padding: 24px 20px;
+  text-decoration: none; color: var(--t1);
+  display: flex; flex-direction: column; gap: 14px;
+  position: relative; overflow: hidden;
+  transition: all .25s;
+}
+.acc-card::after { content: '↗'; position: absolute; top: 20px; right: 20px; font-size: .85rem; color: var(--t3); transition: all .2s; }
+.acc-card:hover { border-color: rgba(197,199,188,.2); transform: translateY(-3px); }
+.acc-card:hover::after { transform: translate(2px,-2px); color: var(--sage); }
+
+.acc-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+.acc-main .acc-icon { background: rgba(197,199,188,.1); }
+.acc-tiktok .acc-icon { background: rgba(197,199,188,.08); }
+.acc-wa .acc-icon { background: rgba(37,211,102,.1); }
+
+.acc-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; color: var(--t1); }
+.acc-handle { font-size: .76rem; color: var(--t3); margin-top: 2px; }
+.acc-cta { display: inline-flex; align-items: center; gap: 5px; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; padding: 6px 13px; border-radius: 100px; width: fit-content; margin-top: auto; }
+.acc-main .acc-cta { background: rgba(197,199,188,.1); color: var(--sage); }
+.acc-tiktok .acc-cta { background: rgba(197,199,188,.08); color: var(--sage); }
+.acc-wa .acc-cta { background: rgba(37,211,102,.1); color: var(--wa); }
+
+/* premium panel */
+.premium-panel {
+  background: var(--card); border: 1px solid rgba(212,175,114,.2);
+  border-radius: 20px; padding: 36px;
+  display: flex; gap: 40px; align-items: center;
+  position: relative; overflow: hidden;
+}
+.premium-panel::before {
+  content: ''; position: absolute; top: -60px; right: -60px;
+  width: 240px; height: 240px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,175,114,.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.prem-left { flex: 1; }
+.prem-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: linear-gradient(135deg, rgba(212,175,114,.15), rgba(196,154,82,.1));
+  border: 1px solid rgba(212,175,114,.25);
+  color: var(--gold); font-size: .68rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 100px; margin-bottom: 18px;
+}
+.prem-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  font-weight: 700; color: var(--t1); margin-bottom: 10px;
+}
+.prem-title span { color: var(--gold); font-style: italic; }
+.prem-desc { font-size: .9rem; color: var(--t2); line-height: 1.8; margin-bottom: 22px; max-width: 380px; }
+.prem-features { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+.prem-feat { display: flex; align-items: center; gap: 8px; font-size: .84rem; color: var(--t2); }
+.prem-feat::before { content: '✓'; color: var(--gold); font-weight: 700; font-size: .8rem; flex-shrink: 0; }
+.btn-premium {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, var(--gold), #c49a52);
+  color: #fff; text-decoration: none;
+  font-size: .88rem; font-weight: 700;
+  padding: 13px 24px; border-radius: 100px;
+  transition: all .2s; box-shadow: 0 4px 20px rgba(212,175,114,.3);
+}
+.btn-premium:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(212,175,114,.4); }
+
+.prem-right {
+  width: 220px; flex-shrink: 0;
+  background: var(--bg3); border: 1px solid rgba(212,175,114,.15);
+  border-radius: 16px; padding: 24px; text-align: center;
+}
+.prem-r-icon { font-size: 2.5rem; margin-bottom: 12px; }
+.prem-r-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: var(--gold); margin-bottom: 4px; }
+.prem-r-sub { font-size: .75rem; color: var(--t3); line-height: 1.5; }
+.prem-r-sep { height: 1px; background: rgba(212,175,114,.12); margin: 14px 0; }
+.prem-r-stat { font-size: .72rem; color: var(--t3); }
+.prem-r-stat span { color: var(--t1); font-weight: 600; display: block; font-size: .88rem; }
+
+/* ── TESTIMONIALS ── */
+.testi { padding: 100px 8%; background: var(--light-bg); }
+.testi-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 44px; }
+.testi-head .sh { color: var(--light-t1); }
+.testi-head .sl { color: var(--taupe); }
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+.tcard {
+  background: var(--light-card); border: 1px solid var(--light-line);
+  border-radius: 18px; padding: 22px;
+  display: flex; flex-direction: column; gap: 14px;
+  transition: border-color .25s, transform .25s;
+  box-shadow: 0 2px 12px rgba(0,0,0,.04);
+}
+.tcard:hover { border-color: var(--taupe); transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,.08); }
+
+.tcard-top { display: flex; justify-content: space-between; align-items: center; }
+.src-b {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: .62rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .08em;
+  padding: 3px 8px; border-radius: 100px;
+}
+.s-gm  { background: rgba(234,67,53,.1); color: #c0392b; }
+.s-ig  { background: rgba(214,100,178,.1); color: #a8347a; }
+.s-tt  { background: rgba(46,43,39,.06); color: var(--light-t2); }
+.s-wa  { background: rgba(37,211,102,.1); color: #1a9a52; }
+.t-stars { display: flex; gap: 1px; }
+.t-star { font-size: .76rem; color: #c5a028; }
+
+.t-text { font-family: 'Cormorant Garamond', serif; font-size: 1rem; line-height: 1.75; color: var(--light-t2); flex: 1; }
+.t-text::before { content: '"'; font-size: 1.4rem; color: var(--taupe); margin-right: 1px; line-height: 0; vertical-align: -.22em; }
+
+.t-author { display: flex; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid rgba(46,43,39,.06); }
+.t-av { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; color: #fff; }
+.t-name { font-size: .81rem; font-weight: 600; color: var(--light-t1); }
+.t-meta { font-size: .68rem; color: var(--light-t3); margin-top: 1px; }
+
+.tcard.feat {
+  background: var(--dark, #13130F); border-color: var(--bg, #13130F);
+}
+.tcard.feat .t-text { color: rgba(236,234,227,.7); }
+.tcard.feat .t-text::before { color: var(--sage); }
+.tcard.feat .t-name { color: var(--t1, #ECEAE3); }
+.tcard.feat .t-meta { color: rgba(236,234,227,.4); }
+.tcard.feat .t-author { border-top-color: rgba(255,255,255,.08); }
+.tcard.feat .t-star { color: #c5a028; }
+.tcard.feat:hover { border-color: var(--sage); }
+
+/* ── MAP ── */
+.mapbox { padding: 100px 8%; display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; background: var(--light-bg2); }
+.mapbox .sh { color: var(--light-t1); }
+.mapbox .sl { color: var(--taupe); }
+.map-details { margin-top: 24px; display: flex; flex-direction: column; }
+.mdi { display: flex; align-items: flex-start; gap: 14px; padding: 16px 0; border-bottom: 1px solid rgba(46,43,39,.07); }
+.mdi:first-child { border-top: 1px solid rgba(46,43,39,.07); }
+.mdi-ic { width: 36px; height: 36px; border-radius: 9px; background: rgba(46,43,39,.06); border: 1px solid rgba(46,43,39,.08); display: flex; align-items: center; justify-content: center; font-size: .88rem; flex-shrink: 0; }
+.mdi-t { font-size: .8rem; font-weight: 600; color: var(--light-t1); margin-bottom: 2px; }
+.mdi-s { font-size: .78rem; color: var(--light-t2); line-height: 1.6; }
+.map-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  margin-top: 28px; background: var(--light-t1); color: var(--light-bg);
+  text-decoration: none; font-size: .83rem; font-weight: 700;
+  padding: 12px 22px; border-radius: 100px;
+  transition: all .2s; width: fit-content;
+}
+.map-btn:hover { background: var(--taupe); color: #fff; transform: translateY(-2px); }
+.map-frame { border-radius: 18px; overflow: hidden; border: 1px solid rgba(46,43,39,.1); height: 420px; }
+.map-frame iframe { width: 100%; height: 100%; border: none; display: block; }
+
+/* ── FLOAT WA ── */
+.wa-btn {
+  position: fixed; bottom: 24px; right: 24px; z-index: 999;
+  width: 54px; height: 54px; background: var(--wa); color: #fff;
+  border-radius: 50%; text-decoration: none;
+  display: flex; align-items: center; justify-content: center; font-size: 1.45rem;
+  box-shadow: 0 4px 20px rgba(37,211,102,.4);
+  animation: waPulse 3s ease-in-out infinite; transition: transform .2s;
+}
+.wa-btn:hover { transform: scale(1.1); animation: none; }
+.wa-tip {
+  position: absolute; right: 64px;
+  background: var(--card); border: 1px solid var(--line); color: var(--t1);
+  font-size: .76rem; font-weight: 600; padding: 6px 12px; border-radius: 100px;
+  white-space: nowrap; opacity: 0; transform: translateX(8px);
+  transition: all .2s; pointer-events: none;
+}
+.wa-btn:hover .wa-tip { opacity: 1; transform: translateX(0); }
+@keyframes waPulse { 0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4),0 0 0 0 rgba(37,211,102,.2)} 50%{box-shadow:0 4px 20px rgba(37,211,102,.4),0 0 0 10px rgba(37,211,102,0)} }
+
+/* ── FOOTER ── */
+footer { background: var(--bg); border-top: 1px solid var(--line); padding: 52px 8% 30px; }
+.foot-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 52px; margin-bottom: 44px; }
+.foot-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 700; color: var(--t1); }
+.foot-logo span { color: var(--sage); font-style: italic; }
+.foot-tagline { font-family: 'Cormorant Garamond', serif; font-size: .92rem; font-style: italic; color: var(--taupe); margin-top: 6px; }
+.foot-desc { margin-top: 12px; font-size: .8rem; color: var(--t3); line-height: 1.8; max-width: 248px; }
+.foot-soc { display: flex; gap: 7px; margin-top: 20px; }
+.foot-soc a { width: 32px; height: 32px; background: var(--bg3); border: 1px solid var(--line); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--t3); text-decoration: none; font-size: .82rem; transition: all .2s; }
+.foot-soc a:hover { background: var(--sage); color: var(--bg); border-color: var(--sage); }
+.foot-col h5 { font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; color: var(--t3); margin-bottom: 14px; }
+.foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.foot-col a { text-decoration: none; font-size: .82rem; color: var(--t2); transition: color .2s; }
+.foot-col a:hover { color: var(--sage); }
+.foot-bottom { border-top: 1px solid var(--line2); padding-top: 22px; display: flex; justify-content: space-between; align-items: center; font-size: .74rem; color: var(--t3); flex-wrap: wrap; gap: 8px; }
+
+/* ── DASHBOARD MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(10,10,8,.85); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .25s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: var(--bg2); border: 1px solid var(--line);
+  border-radius: 22px; padding: 36px;
+  width: 100%; max-width: 400px;
+  transform: translateY(16px); transition: transform .25s;
+  position: relative;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  background: var(--bg3); border: none; cursor: pointer;
+  width: 30px; height: 30px; border-radius: 50%;
+  color: var(--t2); font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .2s;
+}
+.modal-close:hover { background: var(--card); color: var(--t1); }
+
+.modal-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: var(--t1); margin-bottom: 4px; }
+.modal-logo span { color: var(--sage); font-style: italic; }
+.modal-sub { font-size: .8rem; color: var(--t3); margin-bottom: 28px; }
+
+.form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.form-field label { font-size: .74rem; font-weight: 600; color: var(--t2); letter-spacing: .06em; text-transform: uppercase; }
+.form-field input {
+  background: var(--bg3); border: 1px solid var(--line);
+  border-radius: 10px; padding: 11px 14px;
+  font-family: 'DM Sans', sans-serif; font-size: .88rem; color: var(--t1);
+  transition: border-color .2s; outline: none;
+}
+.form-field input:focus { border-color: var(--sage); }
+.form-field input::placeholder { color: var(--t3); }
+
+.btn-login-submit {
+  width: 100%; padding: 13px;
+  background: var(--sage); color: var(--bg);
+  border: none; border-radius: 100px;
+  font-family: 'DM Sans', sans-serif; font-size: .88rem; font-weight: 700;
+  cursor: pointer; margin-top: 8px; transition: all .2s;
+}
+.btn-login-submit:hover { background: var(--mist); }
+.modal-hint { text-align: center; margin-top: 16px; font-size: .75rem; color: var(--t3); }
+
+/* dashboard view */
+.dashboard { display: none; }
+.dash-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; color: var(--t1); margin-bottom: 4px; }
+.dash-welcome { font-size: .8rem; color: var(--t3); margin-bottom: 24px; }
+.dash-sections { display: flex; flex-direction: column; gap: 12px; }
+.dash-item {
+  background: var(--bg3); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; transition: all .2s;
+}
+.dash-item:hover { border-color: var(--sage); }
+.dash-item-left { display: flex; align-items: center; gap: 10px; }
+.dash-item-icon { font-size: 1.1rem; width: 34px; height: 34px; background: var(--card); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.dash-item-t { font-size: .84rem; font-weight: 600; color: var(--t1); }
+.dash-item-s { font-size: .72rem; color: var(--t3); margin-top: 1px; }
+.dash-item-arr { color: var(--t3); font-size: .85rem; }
+.dash-logout { width: 100%; margin-top: 16px; padding: 11px; background: transparent; border: 1px solid var(--line); border-radius: 100px; font-family: 'DM Sans', sans-serif; font-size: .8rem; font-weight: 500; color: var(--t3); cursor: pointer; transition: all .2s; }
+.dash-logout:hover { border-color: #ff6b5b; color: #ff6b5b; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s ease; }
+.reveal.on { opacity: 1; transform: translateY(0); }
+
+/* ── v6: Supabase realtime sync ── */
+.db-status {
+  position: fixed; top: 68px; right: 16px; z-index: 300;
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(19,19,15,.9); backdrop-filter: blur(8px);
+  border: 1px solid var(--line); border-radius: 100px;
+  padding: 5px 12px; font-size: .68rem; font-weight: 600;
+  color: var(--t3); opacity: 0; transition: opacity .4s;
+  pointer-events: none;
+}
+.db-status.show { opacity: 1; }
+.db-status-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--t3); }
+.db-status.ok .db-status-dot { background: var(--wa); }
+.db-status.ok { color: var(--wa); }
+.db-status.err { color: #ff6b5b; }
+.db-status.err .db-status-dot { background: #ff6b5b; }
+/* ── BIRTHDAY BANNER ── */
+.bday-banner {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 998;
+  background: linear-gradient(135deg, #1a0a2e 0%, #2d1060 50%, #1a0a2e 100%);
+  border-top: 1px solid rgba(255,200,255,.15);
+  padding: 14px 5%;
+  align-items: center; justify-content: space-between; gap: 16px;
+  flex-wrap: wrap;
+  animation: bdaySlideUp .6s cubic-bezier(.34,1.56,.64,1) both;
+}
+.bday-banner.show { display: flex; }
+@keyframes bdaySlideUp { from{transform:translateY(100%);opacity:0} to{transform:translateY(0);opacity:1} }
+
+.bday-confetti {
+  position: fixed; inset: 0; pointer-events: none; z-index: 997;
+  overflow: hidden;
+}
+.bday-confetti span {
+  position: absolute; top: -20px;
+  width: 8px; height: 8px; border-radius: 2px;
+  animation: confettiFall linear infinite;
+  opacity: .85;
+}
+@keyframes confettiFall {
+  0%   { transform: translateY(-20px) rotate(0deg); opacity: .9; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+.bday-left { display: flex; align-items: center; gap: 14px; }
+.bday-emoji { font-size: 2rem; animation: bdayBounce 1.2s ease-in-out infinite; }
+@keyframes bdayBounce { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-6px) scale(1.15)} }
+
+.bday-text {}
+.bday-sub {
+  font-size: .65rem; font-weight: 600; letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(255,200,255,.6); margin-bottom: 2px;
+}
+.bday-msg {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: 700; font-style: italic;
+  color: #fff; line-height: 1.2;
+}
+.bday-msg span {
+  background: linear-gradient(90deg, #ffb3f0, #b3d4ff, #fffab3, #ffb3f0);
+  background-size: 300%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: bdayShimmer 3s linear infinite;
+}
+@keyframes bdayShimmer { 0%{background-position:0%} 100%{background-position:300%} }
+
+.bday-countdown {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+}
+.bday-unit {
+  text-align: center;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 10px; padding: 8px 12px; min-width: 52px;
+}
+.bday-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 700; color: #fff; line-height: 1;
+}
+.bday-lbl { font-size: .55rem; color: rgba(255,255,255,.45); margin-top: 2px; text-transform: uppercase; letter-spacing: .06em; }
+.bday-sep { font-size: 1.3rem; color: rgba(255,255,255,.3); padding-bottom: 4px; }
+
+.bday-close {
+  background: rgba(255,255,255,.1); border: none;
+  color: rgba(255,255,255,.5); font-size: .85rem;
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; flex-shrink: 0; transition: all .2s;
+}
+.bday-close:hover { background: rgba(255,255,255,.2); color: #fff; }
+
+/* birthday mode — saat hari H */
+.bday-today .bday-banner {
+  background: linear-gradient(135deg, #2d0a0a 0%, #6b1a1a 50%, #2d0a0a 100%) !important;
+}
+.bday-countdown-wrap-label { display: none; }
+
+@media(max-width:600px) {
+  .bday-banner { padding: 12px 4%; }
+  .bday-msg { font-size: .95rem; }
+  .bday-unit { min-width: 44px; padding: 7px 10px; }
+  .bday-num { font-size: 1.2rem; }
+}
+
+.admin-mode [data-editable] {
+  outline: 1px dashed rgba(212,175,114,.3);
+  outline-offset: 2px;
+  cursor: pointer;
+  transition: outline-color .2s;
+}
+.admin-mode [data-editable]:hover { outline-color: var(--gold); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  /* hero stacks vertically on mobile */
+  .hero {
+    height: auto; max-height: none;
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .hero-left {
+    padding: 28px 5% 24px;
+    min-height: auto;
+  }
+  .hero-h1 { font-size: clamp(2rem, 8vw, 3rem); letter-spacing: -1px; }
+  .hero-tagline { font-size: clamp(1rem, 4vw, 1.4rem); margin-top: 8px; }
+  .hero-desc { font-size: .82rem; margin-top: 10px; }
+  .hero-btns { margin-top: 16px; }
+  .hero-stats { margin-top: 20px; }
+  .stat { padding-right: 18px; margin-right: 18px; }
+  .stat-n { font-size: 1.4rem; }
+
+  /* promo below on mobile */
+  .hero-promo { border-left: none; border-top: 1px solid var(--line); }
+  .hp-inner { padding: 24px 5%; gap: 10px; }
+  .hp-title { font-size: 1.4rem; }
+  .hp-featured { aspect-ratio: 16/7; }
+  .hp-img-wrap:not(.hp-featured) { aspect-ratio: 16/9; }
+
+  .about { grid-template-columns: 1fr; padding: 60px 5%; gap: 32px; }
+  .about-vis { aspect-ratio: 3/2; }
+  .acc-grid { grid-template-columns: 1fr; }
+  .premium-panel { flex-direction: column; padding: 24px; }
+  .prem-right { width: 100%; }
+  .testi { padding: 60px 5%; }
+  .testi-head { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .mapbox { grid-template-columns: 1fr; padding: 60px 5%; gap: 32px; }
+  .map-frame { height: 260px; }
+  .foot-top { grid-template-columns: 1fr; gap: 28px; }
+  .foot-bottom { flex-direction: column; text-align: center; }
+  .nav-links, .nav-wa, .nav-login { display: none; }
+  .hamburger { display: flex; }
+  .modal { margin: 16px; }
+  .countdown { gap: 5px; }
+  .cd-unit { min-width: 44px; padding: 7px 8px; }
+  .cd-num { font-size: 1.25rem; }
+  .bday-countdown { display: none; }
+  .bday-banner { padding: 12px 4%; }
+}
+@media (min-width: 769px) {
+  .hamburger { display: none; }
+  .mobile-menu { display: none !important; }
+}
+/* Tablet: 769px - 1100px make hero comfortable */
+@media (min-width: 769px) and (max-width: 1100px) {
+  .hero-h1 { font-size: clamp(2rem, 4vw, 3.2rem); }
+  .hp-inner { padding: 24px 24px; gap: 10px; }
+  .hp-title { font-size: clamp(1.1rem, 2vw, 1.6rem); }
+}
+</style>
+</head>
+<body>
+
+<!-- BIRTHDAY CONFETTI (shown on bday) -->
+<div class="bday-confetti" id="bdayConfetti"></div>
+
+<!-- BIRTHDAY BANNER -->
+<div class="bday-banner" id="bdayBanner">
+  <div class="bday-left">
+    <div class="bday-emoji" id="bdayEmoji">🎂</div>
+    <div class="bday-text">
+      <div class="bday-sub" id="bdaySub">Menghitung hari menuju</div>
+      <div class="bday-msg" id="bdayMsg">
+        Ulang Tahun <span id="bdayName">Sayang</span> 🎉
+      </div>
+    </div>
+  </div>
+  <div class="bday-countdown" id="bdayCountdown">
+    <div class="bday-unit"><div class="bday-num" id="bdayD">00</div><div class="bday-lbl">Hari</div></div>
+    <span class="bday-sep">:</span>
+    <div class="bday-unit"><div class="bday-num" id="bdayH">00</div><div class="bday-lbl">Jam</div></div>
+    <span class="bday-sep">:</span>
+    <div class="bday-unit"><div class="bday-num" id="bdayM">00</div><div class="bday-lbl">Menit</div></div>
+    <span class="bday-sep">:</span>
+    <div class="bday-unit"><div class="bday-num" id="bdayS">00</div><div class="bday-lbl">Detik</div></div>
+  </div>
+  <button class="bday-close" onclick="document.getElementById('bdayBanner').classList.remove('show')" title="Tutup">✕</button>
+</div>
+
+<!-- FLOAT WA -->
+<a class="wa-btn" href="https://wa.me/6285782744498?text=Halo%20Buycollection%2C%20mau%20tanya%20koleksi%20terbaru%20ni%20%F0%9F%91%97" target="_blank">
+  💬<span class="wa-tip">Chat WA Sekarang, Bess!</span>
+</a>
+
+<!-- DASHBOARD MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+      <div class="modal-logo">buy<span>collection</span></div>
+      <div class="modal-sub">Login untuk kelola konten website kamu</div>
+      <div class="form-field">
+        <label>Username</label>
+        <input type="text" id="loginUser" placeholder="admin" autocomplete="off">
+      </div>
+      <div class="form-field">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="••••••••">
+      </div>
+      <button class="btn-login-submit" onclick="doLogin()">Masuk ke Dashboard</button>
+      <div class="modal-hint">⚡ Login khusus admin toko</div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard" id="dashboardView">
+      <div class="dash-title">Dashboard</div>
+      <div class="dash-welcome" id="dashWelcome">Selamat datang, Admin 👋</div>
+      <div class="dash-sections">
+        <div class="dash-item" onclick="dashEdit('tagline')">
+          <div class="dash-item-left">
+            <div class="dash-item-icon">✏️</div>
+            <div>
+              <div class="dash-item-t">Edit Tagline</div>
+              <div class="dash-item-s">Ubah tagline hero website</div>
+            </div>
+          </div>
+          <span class="dash-item-arr">→</span>
+        </div>
+        <div class="dash-item" onclick="dashEdit('wa')">
+          <div class="dash-item-left">
+            <div class="dash-item-icon">📱</div>
+            <div>
+              <div class="dash-item-t">Nomor WhatsApp</div>
+              <div class="dash-item-s">Ganti nomor WA order</div>
+            </div>
+          </div>
+          <span class="dash-item-arr">→</span>
+        </div>
+        <div class="dash-item" onclick="dashEdit('headline')">
+          <div class="dash-item-left">
+            <div class="dash-item-icon">🖊️</div>
+            <div>
+              <div class="dash-item-t">Headline Hero</div>
+              <div class="dash-item-s">Edit teks utama halaman</div>
+            </div>
+          </div>
+          <span class="dash-item-arr">→</span>
+        </div>
+        <div class="dash-item" onclick="dashEdit('desc')">
+          <div class="dash-item-left">
+            <div class="dash-item-icon">📝</div>
+            <div>
+              <div class="dash-item-t">Deskripsi Toko</div>
+              <div class="dash-item-s">Edit about / deskripsi singkat</div>
+            </div>
+          </div>
+          <span class="dash-item-arr">→</span>
+        </div>
+        <div class="dash-item" onclick="dashEdit('jam')">
+          <div class="dash-item-left">
+            <div class="dash-item-icon">🕐</div>
+            <div>
+              <div class="dash-item-t">Info Jam Buka</div>
+              <div class="dash-item-s">Update jam & status toko</div>
+            </div>
+          </div>
+          <span class="dash-item-arr">→</span>
+        </div>
+        <div class="dash-item" onclick="dashEditPromo()">
+          <div class="dash-item-left">
+            <div class="dash-item-icon">🔥</div>
+            <div>
+              <div class="dash-item-t">Promo Hari Ini</div>
+              <div class="dash-item-s">Judul, deskripsi & durasi countdown</div>
+            </div>
+          </div>
+          <span class="dash-item-arr">→</span>
+        </div>
+        <div class="dash-item" onclick="dashEditPromoStatus()">
+          <div class="dash-item-left">
+            <div class="dash-item-icon">📢</div>
+            <div>
+              <div class="dash-item-t">Status Promo</div>
+              <div class="dash-item-s">Aktifkan / nonaktifkan promo</div>
+            </div>
+          </div>
+          <span class="dash-item-arr">→</span>
+        </div>
+        <div class="dash-item" onclick="dashEditImages()">
+          <div class="dash-item-left">
+            <div class="dash-item-icon">🖼️</div>
+            <div>
+              <div class="dash-item-t">Foto Promo</div>
+              <div class="dash-item-s">Ganti URL gambar produk promo</div>
+            </div>
+          </div>
+          <span class="dash-item-arr">→</span>
+        </div>
+      </div>
+      <button class="dash-logout" onclick="doLogout()">Keluar dari Dashboard</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">buy<span>collection</span></div>
+  <ul class="nav-links">
+    <li><a href="#promo">Promo</a></li>
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#accounts">Akun Kami</a></li>
+    <li><a href="#testi">Ulasan</a></li>
+    <li><a href="#map">Lokasi</a></li>
+  </ul>
+  <div class="nav-right">
+    <a class="nav-login" href="#" onclick="openModal();return false;">⚙ Dashboard</a>
+    <a class="nav-wa" href="https://wa.me/6285782744498?text=Halo!" target="_blank">💬 Order WA</a>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#promo" onclick="toggleMenu()">Promo</a>
+  <a href="#about" onclick="toggleMenu()">Tentang</a>
+  <a href="#accounts" onclick="toggleMenu()">Akun Kami</a>
+  <a href="#testi" onclick="toggleMenu()">Ulasan</a>
+  <a href="#map" onclick="toggleMenu()">Lokasi</a>
+  <a class="m-wa" href="https://wa.me/6285782744498?text=Halo!" target="_blank">💬 Order via WA</a>
+  <a class="m-login" href="#" onclick="openModal();toggleMenu();return false;">⚙ Dashboard Admin</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <!-- LEFT: Brand copy -->
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span class="live-dot"></span>
+      <span>Outfit Store Bekasi · Since 2017</span>
+    </div>
+    <h1 class="hero-h1" id="heroHeadline">
+      Simple.<br>
+      <em>Stylish.</em><br>
+      Affordable.
+    </h1>
+    <p class="hero-tagline" id="heroTagline">
+      <span class="sr-small">✦ untuk kamu, Bess</span>
+      <span class="sr-accent">Jangan Lupa</span><br>
+      Self Reward!
+    </p>
+    <p class="hero-desc" id="heroDesc">
+      Toko baju favorit Bekasi Timur sejak 2017. Koleksi update tiap minggu, harga mulai 15ribuan. Order WA, kirim instan area Bekasi!
+    </p>
+    <div class="hero-btns">
+      <a class="btn-wa" id="heroWaBtn" href="https://wa.me/6285782744498?text=Halo%20Buycollection%2C%20mau%20order%20dong%2C%20Bess!" target="_blank">💬 Order via WA</a>
+      <a class="btn-outline" href="#about">Tentang Kami</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-n">11K+</div><div class="stat-l">Followers IG</div></div>
+      <div class="stat"><div class="stat-n">2017</div><div class="stat-l">Since</div></div>
+      <div class="stat"><div class="stat-n">5.0 ⭐</div><div class="stat-l">Google Maps</div></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Promo Card -->
+  <div class="hero-promo" id="promo">
+    <div class="hp-inner">
+      <!-- Badge -->
+      <div class="hp-badge"><span class="promo-badge-dot"></span> Promo Hari Ini</div>
+
+      <!-- Title -->
+      <h2 class="hp-title" id="promoTitle">Self Reward<br><em>Mulai 15 Ribuan</em></h2>
+
+      <!-- Images -->
+      <div class="hp-imgs" id="promoImgs">
+        <div class="hp-img-wrap hp-featured" onclick="adminEditImg(0)">
+          <img id="promoImg0" src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?w=800&auto=format&fit=crop&q=80" alt="Promo">
+          <span class="promo-img-edit">✏ Ganti</span>
+        </div>
+        <div class="hp-img-wrap" onclick="adminEditImg(1)">
+          <img id="promoImg1" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80" alt="Promo 2">
+          <span class="promo-img-edit">✏ Ganti</span>
+        </div>
+        <div class="hp-img-wrap" onclick="adminEditImg(2)">
+          <img id="promoImg2" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&auto=format&fit=crop&q=80" alt="Promo 3">
+          <span class="promo-img-edit">✏ Ganti</span>
+        </div>
+      </div>
+
+      <!-- Desc -->
+      <p class="hp-desc" id="promoDesc">Spesial buat para Bess! Hari ini ada promo pilihan koleksi terbaru dengan harga ekstra hemat. Stok terbatas!
+        <span class="promo-desc-edit" onclick="dashEditPromoDesc()">edit</span>
+      </p>
+
+      <!-- Status + Countdown -->
+      <div class="hp-footer">
+        <div class="promo-status active" id="promoStatus">
+          <span class="promo-status-dot"></span>
+          <span id="promoStatusText">Promo Aktif</span>
+        </div>
+
+        <div class="countdown-wrap" id="countdownWrap">
+          <div class="countdown-label">Berakhir dalam</div>
+          <div class="countdown">
+            <div class="cd-unit"><div class="cd-num" id="cdD">00</div><div class="cd-lbl">Hari</div></div>
+            <span class="cd-sep">:</span>
+            <div class="cd-unit"><div class="cd-num" id="cdH">00</div><div class="cd-lbl">Jam</div></div>
+            <span class="cd-sep">:</span>
+            <div class="cd-unit"><div class="cd-num" id="cdM">00</div><div class="cd-lbl">Menit</div></div>
+            <span class="cd-sep">:</span>
+            <div class="cd-unit"><div class="cd-num" id="cdS">00</div><div class="cd-lbl">Detik</div></div>
+          </div>
+        </div>
+
+        <div class="promo-expired" id="promoExpired">Promo telah berakhir. Nantikan promo berikutnya!</div>
+
+        <a class="btn-promo-wa" id="promoWaBtn" href="https://wa.me/6285782744498?text=Halo%20Bess%2C%20mau%20tanya%20promo%20hari%20ini%20dong!" target="_blank">
+          💬 Tanya Promo ke WA
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-t">
+    <span>Simple</span><span class="tc">✦</span><span>Stylish</span><span class="tc">✦</span><span>Affordable</span><span class="tc">✦</span><span>Limited Stock</span><span class="tc">✦</span><span>Jangan Lupa Self Reward</span><span class="tc">✦</span><span>Mulai 15 Ribu</span><span class="tc">✦</span><span>Bekasi Timur</span><span class="tc">✦</span><span>Kirim Instan</span><span class="tc">✦</span><span>Since 2017</span><span class="tc">✦</span>
+    <span>Simple</span><span class="tc">✦</span><span>Stylish</span><span class="tc">✦</span><span>Affordable</span><span class="tc">✦</span><span>Limited Stock</span><span class="tc">✦</span><span>Jangan Lupa Self Reward</span><span class="tc">✦</span><span>Mulai 15 Ribu</span><span class="tc">✦</span><span>Bekasi Timur</span><span class="tc">✦</span><span>Kirim Instan</span><span class="tc">✦</span><span>Since 2017</span><span class="tc">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about sec light-sec" id="about">
+  <div class="reveal">
+    <div class="sl">01 — Tentang Kami</div>
+    <h2 class="sh">Outfit store<br><em>terpercaya</em> Bekasi</h2>
+    <p class="about-body" id="aboutDesc">Buycollection berdiri 2017, outfit store favorit para Bess di Bekasi. Simple, stylish, affordable — koleksi update rutin, harga mulai 15ribuan. Order via WA, fast respon!</p>
+    <div class="feat-list">
+      <div class="feat"><span class="feat-num">01</span><div class="feat-body"><div class="feat-t">Koleksi Update Tiap Minggu</div><div class="feat-d">Selalu ada yang baru ngikutin tren</div></div><span class="feat-arr">→</span></div>
+      <div class="feat"><span class="feat-num">02</span><div class="feat-body"><div class="feat-t">Harga Mulai 15 Ribuan</div><div class="feat-d">Self reward nggak harus mahal, Bess!</div></div><span class="feat-arr">→</span></div>
+      <div class="feat"><span class="feat-num">03</span><div class="feat-body"><div class="feat-t">Kirim Instan Area Bekasi</div><div class="feat-d">Pesan pagi, bisa sampai hari itu juga</div></div><span class="feat-arr">→</span></div>
+      <div class="feat"><span class="feat-num">04</span><div class="feat-body"><div class="feat-t">Order Only via WhatsApp</div><div class="feat-d">Chat langsung, dibalas cepat &amp; ramah</div></div><span class="feat-arr">→</span></div>
+    </div>
+  </div>
+  <div class="reveal" style="transition-delay:.15s">
+    <div class="about-vis">
+      <div class="vis-grid"></div>
+      <div class="vis-glow"></div>
+      <div class="vis-tagline">
+        <div class="vis-tagline-text">"Jangan Lupa<br>Self Reward"</div>
+      </div>
+      <div class="vis-badge">Since 2017 ✦</div>
+      <div class="vis-card">
+        <div class="vis-card-n">Buycollection</div>
+        <div class="vis-card-s">Simple · Stylish · Affordable · Limited Stock</div>
+        <div class="vis-card-l">📍 Perumnas 3, Bekasi Timur</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCOUNTS TAB -->
+<section class="accounts sec" id="accounts">
+  <div class="accounts-head reveal">
+    <div class="sl">02 — Akun Kami</div>
+    <h2 class="sh">Temukan kami<br>di <em>semua platform</em></h2>
+    <p class="accounts-desc">Follow akun kami untuk update koleksi tiap hari. Ada juga akun premium <strong style="color:var(--gold)">@buy.ofc</strong> untuk koleksi eksklusif!</p>
+  </div>
+
+  <div class="acc-tabs reveal" style="transition-delay:.1s">
+    <button class="acc-tab active" onclick="switchTab('main')">
+      <span class="acc-dot"></span> Semua Akun
+    </button>
+    <button class="acc-tab premium" onclick="switchTab('premium')">
+      ✦ buy.ofc Premium
+    </button>
+  </div>
+
+  <div class="acc-panels">
+    <!-- MAIN PANEL -->
+    <div class="acc-panel active" id="panel-main">
+      <div class="acc-grid reveal" style="transition-delay:.15s">
+
+        <a class="acc-card acc-main" href="https://www.instagram.com/buycollection/" target="_blank">
+          <div class="acc-icon">📸</div>
+          <div>
+            <div class="acc-name">Instagram</div>
+            <div class="acc-handle">@buycollection · 11K Followers</div>
+          </div>
+          <div class="acc-cta">Lihat Feed</div>
+        </a>
+
+        <a class="acc-card acc-tiktok" href="https://www.tiktok.com/@buycollection" target="_blank">
+          <div class="acc-icon">🎵</div>
+          <div>
+            <div class="acc-name">TikTok</div>
+            <div class="acc-handle">@buycollection</div>
+          </div>
+          <div class="acc-cta">Tonton Video</div>
+        </a>
+
+        <a class="acc-card acc-wa" href="https://wa.me/6285782744498?text=Halo%20BesBuy%2C%20mau%20order!" target="_blank">
+          <div class="acc-icon">💬</div>
+          <div>
+            <div class="acc-name">WhatsApp</div>
+            <div class="acc-handle">0857-8274-4498 · Order only</div>
+          </div>
+          <div class="acc-cta">Chat & Order</div>
+        </a>
+
+        <a class="acc-card acc-main" href="https://www.instagram.com/buycohijab/" target="_blank">
+          <div class="acc-icon">🧕</div>
+          <div>
+            <div class="acc-name">Instagram Hijab</div>
+            <div class="acc-handle">@buycohijab</div>
+          </div>
+          <div class="acc-cta">Lihat Koleksi</div>
+        </a>
+
+        <a class="acc-card acc-main" href="https://www.instagram.com/buyprestor/" target="_blank">
+          <div class="acc-icon">🛍️</div>
+          <div>
+            <div class="acc-name">Instagram Prestor</div>
+            <div class="acc-handle">@buyprestor</div>
+          </div>
+          <div class="acc-cta">Lihat Koleksi</div>
+        </a>
+
+        <a class="acc-card acc-main" href="https://maps.app.goo.gl/owUsk3xg7x6N9cTz7" target="_blank">
+          <div class="acc-icon">📍</div>
+          <div>
+            <div class="acc-name">Google Maps</div>
+            <div class="acc-handle">Buycollection · ⭐ 5.0</div>
+          </div>
+          <div class="acc-cta">Rute ke Toko</div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- PREMIUM PANEL -->
+    <div class="acc-panel" id="panel-premium">
+      <div class="premium-panel reveal">
+        <div class="prem-left">
+          <div class="prem-badge">✦ Premium Collection</div>
+          <div class="prem-title">Koleksi <span>Eksklusif</span><br>untuk Para Bess</div>
+          <p class="prem-desc">@buy.ofc menghadirkan koleksi premium pilihan — item lebih eksklusif, limited, dan stylish. Buat Bess yang pengen tampil beda!</p>
+          <div class="prem-features">
+            <div class="prem-feat">Koleksi premium & limited edition</div>
+            <div class="prem-feat">Style lebih eksklusif & curated</div>
+            <div class="prem-feat">Update koleksi terpilih</div>
+            <div class="prem-feat">Tetap harga yang bersahabat</div>
+          </div>
+          <a class="btn-premium" href="https://www.instagram.com/buy.ofc/" target="_blank">✦ Lihat @buy.ofc</a>
+        </div>
+        <div class="prem-right">
+          <div class="prem-r-icon">✨</div>
+          <div class="prem-r-name">@buy.ofc</div>
+          <div class="prem-r-sub">Premium outfit collection by Buycollection</div>
+          <div class="prem-r-sep"></div>
+          <div class="prem-r-stat"><span>Premium</span>Koleksi Eksklusif</div>
+          <div style="margin-top:10px"></div>
+          <div class="prem-r-stat"><span>Bekasi</span>Timur · Since 2017</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi sec" id="testi">
+  <div class="testi-head reveal">
+    <div>
+      <div class="sl">03 — Ulasan BesBuy</div>
+      <h2 class="sh">Kata para <em>Bess</em></h2>
+    </div>
+    <a href="https://wa.me/6285782744498?text=Halo%20BesBuy%2C%20mau%20order!" target="_blank" class="btn-wa" style="white-space:nowrap">💬 Order Sekarang</a>
+  </div>
+  <div class="testi-grid">
+
+    <div class="tcard reveal" style="transition-delay:.04s">
+      <div class="tcard-top">
+        <span class="src-b s-gm">📍 Google Maps</span>
+        <div class="t-stars"><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span></div>
+      </div>
+      <p class="t-text">Tempatnya enak, baju-bajunya kekinian dan harganya terjangkau banget. Udah langganan dari lama, nggak pernah kecewa!</p>
+      <div class="t-author">
+        <div class="t-av" style="background:#1a4aa8">A</div>
+        <div><div class="t-name">Ayu Rahmawati</div><div class="t-meta">Google Maps · Bekasi Timur</div></div>
+      </div>
+    </div>
+
+    <div class="tcard feat reveal" style="transition-delay:.09s">
+      <div class="tcard-top">
+        <span class="src-b" style="background:rgba(19,19,15,.1);color:rgba(19,19,15,.55)">📸 Instagram</span>
+        <div class="t-stars"><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span></div>
+      </div>
+      <p class="t-text">Serius rekomen banget! Bajunya cakep, bahan oke, harga bersahabat. Order WA dibalas super cepet. Auto balik lagi Bess! 🛍️</p>
+      <div class="t-author">
+        <div class="t-av" style="background:rgba(19,19,15,.2)">D</div>
+        <div><div class="t-name">Devina Safitri</div><div class="t-meta">@devinasafitri · Instagram</div></div>
+      </div>
+    </div>
+
+    <div class="tcard reveal" style="transition-delay:.14s">
+      <div class="tcard-top">
+        <span class="src-b s-gm">📍 Google Maps</span>
+        <div class="t-stars"><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span></div>
+      </div>
+      <p class="t-text">Produknya selalu update model terbaru. Pengiriman cepat, packing rapi. Udah belanja berkali-kali dan always satisfied!</p>
+      <div class="t-author">
+        <div class="t-av" style="background:#1a6e35">R</div>
+        <div><div class="t-name">Rina Kusuma</div><div class="t-meta">Google Maps · Bekasi</div></div>
+      </div>
+    </div>
+
+    <div class="tcard reveal" style="transition-delay:.19s">
+      <div class="tcard-top">
+        <span class="src-b s-tt">🎵 TikTok</span>
+        <div class="t-stars"><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span></div>
+      </div>
+      <p class="t-text">Nemu buycollection dari TikTok terus langsung WA. Bajunya persis kayak di video! Harga 15rb-an dapet baju kece, Bess wajib coba 😍</p>
+      <div class="t-author">
+        <div class="t-av" style="background:#6b1a22">N</div>
+        <div><div class="t-name">Nanda Putri</div><div class="t-meta">@nandaputri_ · TikTok</div></div>
+      </div>
+    </div>
+
+    <div class="tcard reveal" style="transition-delay:.24s">
+      <div class="tcard-top">
+        <span class="src-b s-wa">💬 WhatsApp</span>
+        <div class="t-stars"><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span></div>
+      </div>
+      <p class="t-text">Adminnya ramah banget, sabar ngelayanin milih baju. Kirimnya cepet banget. Recommended buat Bess-Bess yang di Bekasi!</p>
+      <div class="t-author">
+        <div class="t-av" style="background:#116632">S</div>
+        <div><div class="t-name">Siska Amelia</div><div class="t-meta">Pelanggan WA · Bekasi Timur</div></div>
+      </div>
+    </div>
+
+    <div class="tcard reveal" style="transition-delay:.29s">
+      <div class="tcard-top">
+        <span class="src-b s-ig">📸 Instagram</span>
+        <div class="t-stars"><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span></div>
+      </div>
+      <p class="t-text">Koleksinya trendy abis! Cocok buat yang mau self reward tapi budget tipis. Udah 3 tahun jadi BesBuy setia 🤍</p>
+      <div class="t-author">
+        <div class="t-av" style="background:#8a1a6a">F</div>
+        <div><div class="t-name">Fitri Handayani</div><div class="t-meta">@fitrihandayani · Instagram</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="mapbox sec" id="map">
+  <div class="reveal">
+    <div class="sl">04 — Lokasi Toko</div>
+    <h2 class="sh">Mampir ke<br><em>toko kami</em></h2>
+    <div class="map-details">
+      <div class="mdi"><div class="mdi-ic">📍</div><div><div class="mdi-t">Alamat</div><div class="mdi-s" id="storeAddr">Perumnas 3, Bekasi Timur<br>Kota Bekasi, Jawa Barat</div></div></div>
+      <div class="mdi"><div class="mdi-ic">🕐</div><div><div class="mdi-t">Jam Buka</div><div class="mdi-s" id="storeJam">Cek Story IG @buycollection<br>untuk info buka/tutup terkini</div></div></div>
+      <div class="mdi"><div class="mdi-ic">💬</div><div><div class="mdi-t">Order via WA</div><div class="mdi-s">0857-8274-4498<br>No DM — order only via WA</div></div></div>
+      <div class="mdi"><div class="mdi-ic">🚀</div><div><div class="mdi-t">Pengiriman</div><div class="mdi-s">Kirim instan area Bekasi<br>COD &amp; jasa titip tersedia</div></div></div>
+    </div>
+    <a class="map-btn" href="https://maps.app.goo.gl/owUsk3xg7x6N9cTz7" target="_blank">🗺 Buka Google Maps</a>
+  </div>
+  <div class="map-frame reveal" style="transition-delay:.15s">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.4!2d107.0302504!3d-6.2492454!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e698f9afe32f503%3A0xba0c2d5cbc0ae88e!2sbuycollection!5e0!3m2!1sid!2sid!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-top">
+    <div>
+      <div class="foot-logo">buy<span>collection</span></div>
+      <div class="foot-tagline">Jangan Lupa Self Reward, Bess!</div>
+      <p class="foot-desc">Outfit store terpercaya di Bekasi Timur. Simple · Stylish · Affordable · Since 2017</p>
+      <div class="foot-soc">
+        <a href="https://wa.me/6285782744498" target="_blank" title="WhatsApp">💬</a>
+        <a href="https://www.instagram.com/buycollection/" target="_blank" title="Instagram">📸</a>
+        <a href="https://www.instagram.com/buy.ofc/" target="_blank" title="buy.ofc Premium">✨</a>
+        <a href="https://www.tiktok.com/@buycollection" target="_blank" title="TikTok">🎵</a>
+        <a href="https://maps.app.goo.gl/owUsk3xg7x6N9cTz7" target="_blank" title="Maps">📍</a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h5>Akun Kami</h5>
+      <ul>
+        <li><a href="https://wa.me/6285782744498" target="_blank">WhatsApp Order</a></li>
+        <li><a href="https://www.instagram.com/buycollection/" target="_blank">@buycollection</a></li>
+        <li><a href="https://www.instagram.com/buy.ofc/" target="_blank">@buy.ofc (Premium)</a></li>
+        <li><a href="https://www.instagram.com/buycohijab/" target="_blank">@buycohijab</a></li>
+        <li><a href="https://www.tiktok.com/@buycollection" target="_blank">TikTok</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Info</h5>
+      <ul>
+        <li><a href="#about">Tentang Toko</a></li>
+        <li><a href="#testi">Ulasan BesBuy</a></li>
+        <li><a href="#map">Lokasi &amp; Maps</a></li>
+        <li><a href="https://wa.me/6285782744498?text=Halo%20mau%20tanya" target="_blank">Hubungi Kami</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2025 Buycollection · Bekasi Timur · Since 2017</span>
+    <span>Made with ❤️ for all BesBuy</span>
+  </div>
+</footer>
+
+<!-- DB STATUS PILL -->
+<div class="db-status" id="dbStatus">
+  <span class="db-status-dot"></span>
+  <span id="dbStatusTxt">Menghubungkan...</span>
+</div>
+
+<!-- SUPABASE CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+<script>
+/* ===========================================================
+   ??  KONFIGURASI SUPABASE ? ISI DI SINI
+   Cari di: supabase.com -> Project -> Settings -> API
+============================================================ */
+const SUPABASE_URL  = 'https://qbuyrfljqlogdgzytftg.supabase.co';   // contoh: https://xxxxx.supabase.co
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFidXlyZmxqcWxvZ2Rnenl0ZnRnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzExNTMwMTcsImV4cCI6MjA4NjcyOTAxN30.7WuYVB3vMffJpyaNZN83s0sv53mE5ZcddzxuCbZ7BdY';      // Public anon key (aman di frontend)
+/* ========================================================== */
+
+/* ===============================================
+   BUYCOLLECTION JS v6
+   ? Supabase: load + save promo data permanen
+   ? Scroll reveal, smooth scroll, hamburger
+   ? Account tabs, Dashboard login, all edits
+   ? Promo countdown, status toggle, image edit
+=============================================== */
+
+/* -- SUPABASE INIT -- */
+let db = null;
+const DB_TABLE  = 'promo_settings';
+const DB_ROW_ID = 1;
+
+function dbStatusUI(state, msg) {
+  const el  = document.getElementById('dbStatus');
+  const txt = document.getElementById('dbStatusTxt');
+  el.className = 'db-status show ' + state;
+  txt.textContent = msg;
+  if(state === 'ok') setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+async function initSupabase() {
+  if(SUPABASE_URL === 'GANTI_DENGAN_PROJECT_URL') {
+    dbStatusUI('err', '? Supabase belum dikonfigurasi');
+    setTimeout(() => document.getElementById('dbStatus').classList.remove('show'), 6000);
+    return;
+  }
+  try {
+    db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+    dbStatusUI('', 'Memuat data promo...');
+    await loadPromoFromDB();
+  } catch(e) {
+    dbStatusUI('err', 'Gagal konek Supabase');
+    console.error(e);
+  }
+}
+
+async function loadPromoFromDB() {
+  if(!db) return;
+  try {
+    const { data, error } = await db
+      .from(DB_TABLE).select('*').eq('id', DB_ROW_ID).single();
+    if(error) throw error;
+    if(!data) { dbStatusUI('ok', '? Terhubung (data kosong)'); return; }
+
+    if(data.promo_title) {
+      const p = data.promo_title.split('|');
+      document.getElementById('promoTitle').innerHTML =
+        (p[0]||'Self Reward')+'<br><em>'+(p[1]||'Mulai 15 Ribuan')+'</em>';
+    }
+    if(data.promo_desc) {
+      const el = document.getElementById('promoDesc');
+      const sp = el.querySelector('.promo-desc-edit');
+      el.textContent = data.promo_desc + ' ';
+      if(sp) el.appendChild(sp);
+    }
+    if(data.promo_end_date) setPromoEnd(data.promo_end_date, data.promo_end_time || '21:00');
+    else if(data.promo_end_time) setPromoEnd('', data.promo_end_time);
+    if(typeof data.promo_active === 'boolean') setPromoStatusUI(data.promo_active);
+    if(data.img0) document.getElementById('promoImg0').src = data.img0;
+    if(data.img1) document.getElementById('promoImg1').src = data.img1;
+    if(data.img2) document.getElementById('promoImg2').src = data.img2;
+    if(data.wa_number) {
+      document.querySelectorAll('a[href*="wa.me"]').forEach(l => {
+        l.href = l.href.replace(/wa\.me\/\d+/, 'wa.me/'+data.wa_number);
+      });
+    }
+    dbStatusUI('ok', '? Data dimuat');
+  } catch(e) {
+    dbStatusUI('err', 'Gagal muat data');
+    console.error('loadPromoFromDB:', e);
+  }
+}
+
+async function saveToDB(updates) {
+  if(!db) { notify('? Supabase belum terhubung ? tidak tersimpan permanen'); return false; }
+  dbStatusUI('', 'Menyimpan...');
+  try {
+    const { error } = await db.from(DB_TABLE)
+      .upsert({ id: DB_ROW_ID, ...updates, updated_at: new Date().toISOString() });
+    if(error) throw error;
+    dbStatusUI('ok', '? Tersimpan!');
+    return true;
+  } catch(e) {
+    dbStatusUI('err', 'Gagal simpan!');
+    console.error('saveToDB:', e);
+    return false;
+  }
+}
+
+/* -- SCROLL REVEAL -- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting) e.target.classList.add('on');
+}), { threshold: 0.07 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* -- SMOOTH SCROLL -- */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t){ e.preventDefault(); t.scrollIntoView({ behavior:'smooth', block:'start' }); }
+  });
+});
+
+/* -- HAMBURGER -- */
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+  document.getElementById('hamburger').classList.toggle('open');
+}
+
+/* -- ACCOUNT TABS -- */
+function switchTab(name) {
+  document.querySelectorAll('.acc-tab').forEach((t,i) => {
+    t.classList.toggle('active', (i===0&&name==='main')||(i===1&&name==='premium'));
+  });
+  document.querySelectorAll('.acc-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+}
+
+
+/* ---------------------------------------------
+   PROMO COUNTDOWN - editable end date dd/mm/yyyy
+--------------------------------------------- */
+var promoActive  = true;
+var promoEndTime = null;
+
+// ddmmyyyy = "20/03/2026", hhmm = "21:00"
+function setPromoEnd(ddmmyyyy, hhmm) {
+  if(!ddmmyyyy) return;
+  var parts = ddmmyyyy.split('/');
+  if(parts.length < 3) return;
+  var d  = parseInt(parts[0], 10);
+  var mo = parseInt(parts[1], 10) - 1;
+  var y  = parseInt(parts[2], 10);
+  var hm = (hhmm || '23:59').split(':');
+  var h  = parseInt(hm[0] || 23, 10);
+  var mi = parseInt(hm[1] || 59, 10);
+  promoEndTime = new Date(y, mo, d, h, mi, 0, 0);
+}
+
+function updateCountdown() {
+  if(!promoActive || !promoEndTime) { showPromoExpired(); return; }
+  var diff = promoEndTime - new Date();
+  if(diff <= 0) { showPromoExpired(); return; }
+  var sec  = Math.floor(diff / 1000);
+  var days = Math.floor(sec / 86400);
+  var hrs  = Math.floor((sec % 86400) / 3600);
+  var mins = Math.floor((sec % 3600) / 60);
+  var secs = sec % 60;
+  function p(n){ return String(n).padStart(2,'0'); }
+  var elD = document.getElementById('cdD');
+  var elH = document.getElementById('cdH');
+  var elM = document.getElementById('cdM');
+  var elS = document.getElementById('cdS');
+  if(elD) elD.textContent = p(days);
+  if(elH) elH.textContent = p(hrs);
+  if(elM) elM.textContent = p(mins);
+  if(elS) elS.textContent = p(secs);
+}
+
+function showPromoExpired() {
+  var cw = document.getElementById('countdownWrap');
+  var pe = document.getElementById('promoExpired');
+  var ps = document.getElementById('promoStatus');
+  var pt = document.getElementById('promoStatusText');
+  if(cw) cw.style.display = 'none';
+  if(pe) pe.classList.add('show');
+  if(ps) ps.className = 'promo-status inactive';
+  if(pt) pt.textContent = 'Promo Selesai';
+}
+
+function setPromoStatusUI(active) {
+  promoActive = active;
+  var st  = document.getElementById('promoStatus');
+  var txt = document.getElementById('promoStatusText');
+  var cw  = document.getElementById('countdownWrap');
+  var pe  = document.getElementById('promoExpired');
+  if(active) {
+    if(st)  st.className = 'promo-status active';
+    if(txt) txt.textContent = 'Promo Aktif';
+    if(cw)  cw.style.display = '';
+    if(pe)  pe.classList.remove('show');
+  } else {
+    if(st)  st.className = 'promo-status inactive';
+    if(txt) txt.textContent = 'Tidak Ada Promo';
+    if(cw)  cw.style.display = 'none';
+    if(pe)  pe.classList.remove('show');
+  }
+}
+
+// Default: promo berakhir hari ini pukul 21:00
+(function(){
+  var now = new Date();
+  var dd   = String(now.getDate()).padStart(2,'0');
+  var mm   = String(now.getMonth()+1).padStart(2,'0');
+  var yyyy = now.getFullYear();
+  setPromoEnd(dd+'/'+mm+'/'+yyyy, '21:00');
+})();
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+
+
+/* ---------------------------------------------
+   MODAL / DASHBOARD
+--------------------------------------------- */
+let isAdmin = false;
+
+function openModal() { document.getElementById('modalOverlay').classList.add('open'); }
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+function closeModalOutside(e) {
+  if(e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+const PASS = 'buycollection2025';
+const USER = 'admin';
+
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  if(u === USER && p === PASS) {
+    isAdmin = true;
+    document.body.classList.add('admin-mode');
+    document.getElementById('loginForm').style.display = 'none';
+    document.getElementById('dashboardView').style.display = 'block';
+    document.getElementById('dashWelcome').textContent = 'Selamat datang, ' + u + ' ?';
+  } else {
+    document.getElementById('loginPass').style.borderColor = '#ff6b5b';
+    setTimeout(() => document.getElementById('loginPass').style.borderColor = '', 1400);
+  }
+}
+
+function doLogout() {
+  isAdmin = false;
+  document.body.classList.remove('admin-mode');
+  document.getElementById('loginForm').style.display = 'block';
+  document.getElementById('dashboardView').style.display = 'none';
+  document.getElementById('loginUser').value = '';
+  document.getElementById('loginPass').value = '';
+  closeModal();
+}
+
+document.getElementById('loginPass').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+
+/* -- GENERAL FIELD EDIT -- */
+function dashEdit(field) {
+  const map = {
+    tagline: { el: 'heroTagline', label: 'Tagline Hero' },
+    wa:      { el: null, label: 'Nomor WhatsApp' },
+    desc:    { el: 'heroDesc', label: 'Deskripsi Hero' },
+    jam:     { el: 'storeJam', label: 'Info Jam Buka' },
+  };
+  const f = map[field];
+  if(!f) return;
+
+  if(field === 'wa') {
+    const cur = document.getElementById('heroWaBtn').href.match(/wa\.me\/(\d+)/)?.[1] || '6285782744498';
+    const val = prompt('Masukkan nomor WA baru (format: 628xxx):', cur);
+    if(!val) return;
+    const num = val.replace(/\D/g,'');
+    document.querySelectorAll('a[href*="wa.me"]').forEach(l => {
+      l.href = l.href.replace(/wa\.me\/\d+/, 'wa.me/'+num);
+    });
+    saveToDB({ wa_number: num });
+    notify('? Nomor WA diupdate ke '+num);
+    return;
+  }
+
+  const el = document.getElementById(f.el);
+  const val = prompt('Edit '+f.label+':', el ? el.textContent.trim() : '');
+  if(val === null || !el) return;
+  el.textContent = val;
+  notify('? '+f.label+' diupdate!');
+}
+
+/* -- PROMO EDIT -- */
+function dashEditPromo() {
+  closeModal();
+  setTimeout(function() {
+    var title = prompt('Judul Promo (baris 1 | baris 2 pakai |):', 'Self Reward|Mulai 15 Ribuan');
+    if(title === null) { openModal(); return; }
+    if(title) {
+      var parts = title.split('|');
+      var el = document.getElementById('promoTitle');
+      if(el) el.innerHTML = (parts[0]||'')+'<br><em>'+(parts[1]||'')+'<\/em>';
+    }
+
+    var now = new Date();
+    var todayStr = String(now.getDate()).padStart(2,'0')+'/'+String(now.getMonth()+1).padStart(2,'0')+'/'+now.getFullYear();
+    var endDate = prompt('Promo berakhir tanggal:\n(format DD/MM/YYYY -- contoh: 25/03/2026)\nKosongkan = hari ini', todayStr);
+    if(endDate === null) { openModal(); return; }
+    if(!endDate || !endDate.trim()) endDate = todayStr;
+
+    var endTime = prompt('Pukul berapa promo berakhir?\n(format HH:MM -- contoh: 21:00)', '21:00');
+    if(endTime === null) { openModal(); return; }
+    if(!endTime || !endTime.trim()) endTime = '21:00';
+
+    if(/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(endDate.trim())) {
+      setPromoEnd(endDate.trim(), endTime.trim());
+      updateCountdown();
+    }
+
+    saveToDB({ promo_title: title, promo_end_date: endDate.trim(), promo_end_time: endTime.trim() });
+    notify('Promo diupdate dan tersimpan!');
+    openModal();
+  }, 200);
+}
+
+function dashEditPromoDesc() {
+  const el  = document.getElementById('promoDesc');
+  const cur = el.childNodes[0]?.textContent?.trim() || '';
+  const val = prompt('Edit deskripsi promo:', cur);
+  if(val === null) return;
+  const editSpan = el.querySelector('.promo-desc-edit');
+  el.textContent = val + ' ';
+  if(editSpan) el.appendChild(editSpan);
+  saveToDB({ promo_desc: val });
+  notify('? Deskripsi promo tersimpan!');
+}
+
+function dashEditPromoStatus() {
+  closeModal();
+  setTimeout(() => {
+    const choice = confirm('Klik OK -> AKTIFKAN promo\nKlik Cancel -> NONAKTIFKAN promo');
+    setPromoStatusUI(choice);
+    saveToDB({ promo_active: choice });
+    notify(choice ? '? Promo diaktifkan!' : '? Promo dinonaktifkan');
+    openModal();
+  }, 200);
+}
+
+/* -- IMAGE EDIT -- */
+const SAMPLE_IMGS = [
+  'https://images.unsplash.com/photo-1551232864-3f0890e580d9?w=800&auto=format&fit=crop&q=80',
+  'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&auto=format&fit=crop&q=80',
+  'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&auto=format&fit=crop&q=80',
+  'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&auto=format&fit=crop&q=80',
+  'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=800&auto=format&fit=crop&q=80',
+  'https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?w=800&auto=format&fit=crop&q=80',
+];
+
+function adminEditImg(idx) {
+  if(!isAdmin) return;
+  const cur = document.getElementById('promoImg'+idx).src;
+  const val = prompt('URL foto promo '+(idx+1)+':\n(Kosongkan & OK untuk foto sample acak)', cur);
+  if(val === null) return;
+  const url = val.trim() || SAMPLE_IMGS[Math.floor(Math.random()*SAMPLE_IMGS.length)];
+  document.getElementById('promoImg'+idx).src = url;
+  saveToDB({ ['img'+idx]: url });
+  notify('? Foto '+(idx+1)+' tersimpan!');
+}
+
+function dashEditImages() {
+  closeModal();
+  setTimeout(() => {
+    const updates = {};
+    for(let i=0; i<3; i++) {
+      const cur = document.getElementById('promoImg'+i).src;
+      const val = prompt('URL Foto '+(i+1)+':\n(Kosongkan & OK untuk foto sample acak)', cur);
+      if(val === null) break;
+      const url = val.trim() || SAMPLE_IMGS[Math.floor(Math.random()*SAMPLE_IMGS.length)];
+      document.getElementById('promoImg'+i).src = url;
+      updates['img'+i] = url;
+    }
+    if(Object.keys(updates).length) saveToDB(updates);
+    notify('? Foto promo tersimpan!');
+    openModal();
+  }, 200);
+}
+
+/* -- TOAST NOTIFY -- */
+function notify(msg) {
+  let t = document.getElementById('toast');
+  if(!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.style.cssText = 'position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(16px);background:#1A1916;color:#ECEAE3;font-size:.82rem;font-weight:600;padding:10px 20px;border-radius:100px;z-index:9999;border:1px solid rgba(197,199,188,.15);opacity:0;transition:all .3s;white-space:nowrap;pointer-events:none;';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = '1';
+  t.style.transform = 'translateX(-50%) translateY(0)';
+  clearTimeout(t._to);
+  t._to = setTimeout(() => {
+    t.style.opacity='0';
+    t.style.transform='translateX(-50%) translateY(8px)';
+  }, 2800);
+}
+
+/* ---------------------------------------------
+   BIRTHDAY COUNTDOWN - 20 Maret 2026
+   Muncul otomatis 7 hari sebelum & hari H
+--------------------------------------------- */
+(function bdayInit() {
+  var BDAY_M    = 2;        // 0-indexed: Maret = 2
+  var BDAY_D    = 20;
+  var BDAY_NAME = 'Sayang'; // Ganti nama istri di sini
+  var COLORS    = ['#ffb3f0','#b3d4ff','#fffab3','#ffb3c6','#c9f0ff','#d4ffb3'];
+
+  function getTarget() {
+    var now = new Date();
+    var t = new Date(now.getFullYear(), BDAY_M, BDAY_D, 0, 0, 0);
+    if(t < now && !(now.getMonth() === BDAY_M && now.getDate() === BDAY_D)) {
+      t.setFullYear(t.getFullYear() + 1);
+    }
+    return t;
+  }
+
+  function spawnConfetti() {
+    var c = document.getElementById('bdayConfetti');
+    if(!c) return;
+    for(var i = 0; i < 60; i++) {
+      var s = document.createElement('span');
+      s.style.left              = (Math.random() * 100) + 'vw';
+      s.style.background        = COLORS[Math.floor(Math.random() * COLORS.length)];
+      s.style.width             = (Math.random() * 8 + 4) + 'px';
+      s.style.height            = (Math.random() * 8 + 4) + 'px';
+      s.style.animationDuration = (Math.random() * 4 + 3) + 's';
+      s.style.animationDelay    = (Math.random() * 5) + 's';
+      s.style.borderRadius      = Math.random() > 0.5 ? '50%' : '2px';
+      c.appendChild(s);
+    }
+  }
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function tick() {
+    var now      = new Date();
+    var isToday  = (now.getMonth() === BDAY_M && now.getDate() === BDAY_D);
+    var target   = getTarget();
+    var diff     = target - now;
+    var daysLeft = Math.ceil(diff / 86400000);
+
+    if(daysLeft > 7 && !isToday) return;
+
+    var banner = document.getElementById('bdayBanner');
+    if(banner) banner.classList.add('show');
+
+    if(isToday) {
+      var el;
+      el = document.getElementById('bdayEmoji');    if(el) el.textContent = '\uD83C\uDF89';
+      el = document.getElementById('bdaySub');      if(el) el.textContent = 'Hari ini spesial! \u2728';
+      el = document.getElementById('bdayMsg');
+      if(el) el.innerHTML = 'Selamat Ulang Tahun, <span id="bdayName">' + BDAY_NAME + '<\/span>! \uD83C\uDF82';
+      el = document.getElementById('bdayCountdown'); if(el) el.style.display = 'none';
+      document.body.classList.add('bday-today');
+      spawnConfetti();
+      return;
+    }
+
+    var sec = Math.floor(diff / 1000);
+    var el;
+    el = document.getElementById('bdayD');    if(el) el.textContent = pad(Math.floor(sec / 86400));
+    el = document.getElementById('bdayH');    if(el) el.textContent = pad(Math.floor((sec % 86400) / 3600));
+    el = document.getElementById('bdayM');    if(el) el.textContent = pad(Math.floor((sec % 3600) / 60));
+    el = document.getElementById('bdayS');    if(el) el.textContent = pad(sec % 60);
+    el = document.getElementById('bdayName'); if(el) el.textContent = BDAY_NAME;
+    el = document.getElementById('bdaySub');
+    if(el) el.textContent = daysLeft === 1 ? 'Besok hari spesial! \u26A1' : 'Menghitung hari menuju \uD83C\uDF80';
+  }
+
+  setTimeout(function() { tick(); setInterval(tick, 1000); }, 900);
+})();
+
+/* -- BOOT -- */
+initSupabase();
+</script>
+</body>
+</html>
