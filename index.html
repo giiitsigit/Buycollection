@@ -429,7 +429,90 @@ nav {
 }
 .hp-footer { display: flex; flex-direction: column; gap: 10px; }
 
-/* ── TICKER ── */
+/* hero badges — Offline Home Store + lokasi */
+.hero-badges {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 14px;
+  animation: fadeUp .7s ease .15s both;
+}
+.hbadge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: .68rem; font-weight: 600; letter-spacing: .04em;
+  padding: 4px 12px; border-radius: 100px;
+  border: 1px solid var(--line);
+}
+.hbadge-store {
+  background: rgba(197,199,188,.08);
+  color: var(--sage);
+  border-color: rgba(197,199,188,.2);
+}
+.hbadge-loc {
+  background: transparent;
+  color: var(--t3);
+  border-color: var(--line);
+}
+
+/* Threads card */
+.acc-threads .acc-icon { background: rgba(197,199,188,.08); }
+.acc-threads .acc-cta  { background: rgba(197,199,188,.08); color: var(--sage); }
+
+/* ── IN-PLACE EDIT BUTTON ── */
+.inplace-btn {
+  display: none;
+  position: absolute; top: 4px; right: 0;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: rgba(197,199,188,.12);
+  border: 1px solid rgba(197,199,188,.22);
+  color: var(--sage); font-size: .8rem;
+  cursor: pointer; z-index: 10;
+  align-items: center; justify-content: center;
+  transition: all .18s; padding: 0; line-height: 1;
+}
+.inplace-btn:hover { background: var(--sage); color: var(--bg); transform: scale(1.1); }
+.admin-mode .inplace-btn { display: flex; }
+
+.hp-title-wrap { position: relative; padding-right: 32px; }
+.hp-desc-wrap  { position: relative; padding-right: 32px; }
+
+/* ── IMAGE PAN / ZOOM ── */
+.hp-img-wrap { position: relative; overflow: hidden; cursor: default; }
+.img-canvas {
+  width: 100%; height: 100%;
+  overflow: hidden; position: relative;
+  cursor: grab; user-select: none; -webkit-user-select: none;
+  touch-action: none;
+}
+.img-canvas.dragging { cursor: grabbing; }
+.img-canvas img {
+  width: 100%; height: 100%; object-fit: cover;
+  transform-origin: 50% 50%;
+  pointer-events: none; display: block;
+  will-change: transform;
+}
+
+/* toolbar — hidden until admin mode */
+.img-toolbar {
+  display: none;
+  position: absolute; bottom: 8px; left: 50%;
+  transform: translateX(-50%);
+  background: rgba(19,19,15,.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(197,199,188,.15);
+  border-radius: 100px; padding: 3px 5px;
+  gap: 2px; z-index: 20;
+  align-items: center; white-space: nowrap;
+}
+.admin-mode .img-toolbar { display: flex; }
+
+.itb {
+  background: transparent; border: none;
+  color: rgba(255,255,255,.75); font-size: .82rem; font-weight: 700;
+  width: 26px; height: 26px; border-radius: 50%;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all .15s; padding: 0; line-height: 1;
+}
+.itb:hover { background: rgba(197,199,188,.18); color: #fff; }
+
 .ticker { overflow: hidden; background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; white-space: nowrap; }
 .ticker-t { display: inline-flex; animation: tick 28s linear infinite; }
 .ticker-t span { font-size: .7rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--t3); padding: 0 24px; }
@@ -959,22 +1042,697 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding: 52px
   .hp-inner { padding: 24px 24px; gap: 10px; }
   .hp-title { font-size: clamp(1.1rem, 2vw, 1.6rem); }
 }
+/* ── DASHBOARD OVERLAY ── */
+.dash-overlay {
+  display: none; position: fixed; inset: 0; z-index: 1000;
+  background: var(--bg);
+}
+.dash-overlay.open { display: flex; flex-direction: column; }
+
+.dash-topbar {
+  height: 52px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px;
+  background: var(--bg2); border-bottom: 1px solid var(--line);
+}
+.dash-topbar-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-weight: 700; color: var(--t1);
+}
+.dash-topbar-logo span { color: var(--sage); font-style: italic; }
+.dash-topbar-right { display: flex; align-items: center; gap: 10px; }
+.dash-close-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(197,199,188,.08); border: 1px solid var(--line);
+  color: var(--t2); font-size: .78rem; font-weight: 500;
+  padding: 6px 14px; border-radius: 100px; cursor: pointer;
+  transition: all .2s;
+}
+.dash-close-btn:hover { border-color: var(--sage); color: var(--t1); }
+
+/* Login screen */
+.dash-login-screen {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 24px;
+}
+.dash-login-card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 20px; padding: 40px 36px; width: 340px; max-width: 90vw;
+}
+.dash-login-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 700; color: var(--t1);
+  margin-bottom: 6px;
+}
+.dash-login-sub { font-size: .82rem; color: var(--t3); margin-bottom: 28px; }
+.dash-input-row { margin-bottom: 14px; }
+.dash-input-row label { display: block; font-size: .72rem; font-weight: 600; color: var(--t3); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+.dash-input {
+  width: 100%; background: var(--bg2); border: 1px solid var(--line);
+  border-radius: 10px; padding: 11px 14px; font-size: .88rem;
+  color: var(--t1); font-family: 'DM Sans', sans-serif;
+  transition: border-color .2s; outline: none;
+}
+.dash-input:focus { border-color: rgba(197,199,188,.3); }
+.dash-input.err { border-color: #ff6b5b; }
+.dash-login-btn {
+  width: 100%; margin-top: 8px;
+  background: var(--t1); color: var(--bg);
+  border: none; border-radius: 10px; padding: 12px;
+  font-size: .88rem; font-weight: 700; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; transition: opacity .2s;
+}
+.dash-login-btn:hover { opacity: .88; }
+
+/* Main layout: 30/70 */
+.dash-main {
+  flex: 1; display: none; overflow: hidden;
+}
+.dash-main.show { display: flex; }
+
+/* LEFT PANEL — settings */
+.dash-left {
+  width: 30%; min-width: 260px; max-width: 360px;
+  background: var(--bg2); border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.dash-nav-tabs {
+  display: flex; border-bottom: 1px solid var(--line); flex-shrink: 0;
+}
+.dash-nav-tab {
+  flex: 1; padding: 12px 8px; text-align: center;
+  font-size: .72rem; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--t3);
+  cursor: pointer; border-bottom: 2px solid transparent;
+  transition: all .2s; background: none; border-top: none; border-left: none; border-right: none;
+}
+.dash-nav-tab.active { color: var(--sage); border-bottom-color: var(--sage); }
+.dash-nav-tab:hover:not(.active) { color: var(--t2); }
+
+.dash-panel { display: none; flex: 1; overflow-y: auto; padding: 16px; }
+.dash-panel.active { display: block; }
+.dash-panel::-webkit-scrollbar { width: 3px; }
+.dash-panel::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 4px; }
+
+.dash-section-label {
+  font-size: .65rem; font-weight: 700; letter-spacing: .15em;
+  text-transform: uppercase; color: var(--t3);
+  padding: 10px 0 6px; margin-bottom: 4px;
+  border-bottom: 1px solid var(--line2);
+}
+
+/* Settings rows */
+.ds-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 12px; border-radius: 10px;
+  cursor: pointer; transition: background .15s; gap: 10px;
+}
+.ds-row:hover { background: rgba(197,199,188,.05); }
+.ds-row-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ds-icon { font-size: 1rem; flex-shrink: 0; }
+.ds-label { font-size: .82rem; font-weight: 500; color: var(--t1); }
+.ds-sub { font-size: .7rem; color: var(--t3); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-arrow { font-size: .8rem; color: var(--t3); flex-shrink: 0; }
+
+/* Inline input rows */
+.ds-input-row { padding: 8px 0; }
+.ds-input-label { font-size: .72rem; font-weight: 600; color: var(--t3); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 5px; }
+.ds-input {
+  width: 100%; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 8px; padding: 9px 12px; font-size: .82rem;
+  color: var(--t1); font-family: 'DM Sans', sans-serif;
+  outline: none; transition: border-color .2s;
+}
+.ds-input:focus { border-color: rgba(197,199,188,.3); }
+.ds-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ds-save-btn {
+  width: 100%; margin-top: 10px; padding: 9px;
+  background: var(--sage); color: var(--bg);
+  border: none; border-radius: 8px; font-size: .8rem; font-weight: 700;
+  cursor: pointer; font-family: 'DM Sans', sans-serif; transition: opacity .2s;
+}
+.ds-save-btn:hover { opacity: .88; }
+.ds-save-btn.secondary {
+  background: transparent; border: 1px solid var(--line); color: var(--t2);
+  margin-top: 4px;
+}
+
+/* Toggle switch */
+.ds-toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 12px; }
+.ds-toggle {
+  position: relative; width: 40px; height: 22px; flex-shrink: 0;
+}
+.ds-toggle input { opacity: 0; width: 0; height: 0; }
+.ds-toggle-slider {
+  position: absolute; inset: 0; border-radius: 22px;
+  background: var(--bg3); cursor: pointer; transition: .2s;
+}
+.ds-toggle-slider::before {
+  content: ''; position: absolute;
+  width: 16px; height: 16px; border-radius: 50%;
+  left: 3px; top: 3px; background: var(--t3);
+  transition: .2s;
+}
+.ds-toggle input:checked + .ds-toggle-slider { background: var(--wa); }
+.ds-toggle input:checked + .ds-toggle-slider::before { transform: translateX(18px); background: #fff; }
+
+/* Photo URL list */
+.ph-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.ph-item {
+  display: flex; gap: 6px; align-items: center;
+}
+.ph-item .ds-input { flex: 1; font-size: .75rem; padding: 7px 10px; }
+.ph-item-del {
+  width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0;
+  background: rgba(255,77,77,.08); border: 1px solid rgba(255,77,77,.15);
+  color: #ff6b6b; font-size: .8rem; cursor: pointer; display: flex;
+  align-items: center; justify-content: center; transition: all .15s;
+}
+.ph-item-del:hover { background: rgba(255,77,77,.15); }
+.ph-add-btn {
+  display: flex; align-items: center; gap: 6px;
+  width: 100%; padding: 8px 12px; border-radius: 8px;
+  background: rgba(197,199,188,.05); border: 1px dashed rgba(197,199,188,.2);
+  color: var(--t3); font-size: .78rem; cursor: pointer; transition: all .15s;
+  font-family: 'DM Sans', sans-serif;
+}
+.ph-add-btn:hover { border-color: var(--sage); color: var(--sage); }
+
+/* logout */
+.dash-logout-btn {
+  margin: 12px 16px 16px; padding: 10px;
+  background: transparent; border: 1px solid rgba(255,77,77,.2);
+  color: rgba(255,100,100,.7); border-radius: 8px;
+  font-size: .78rem; font-weight: 600; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; transition: all .2s;
+  flex-shrink: 0;
+}
+.dash-logout-btn:hover { background: rgba(255,77,77,.08); color: #ff6b6b; border-color: rgba(255,77,77,.4); }
+
+/* RIGHT PANEL — live preview */
+.dash-right {
+  flex: 1; background: var(--bg3);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.dash-preview-bar {
+  height: 42px; flex-shrink: 0;
+  display: flex; align-items: center; gap: 8px; padding: 0 16px;
+  background: var(--bg2); border-bottom: 1px solid var(--line);
+  font-size: .72rem; color: var(--t3);
+}
+.dash-preview-bar span { font-weight: 600; color: var(--t2); }
+.dpb-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--wa); margin-right: 2px; }
+
+.dash-preview-body {
+  flex: 1; overflow-y: auto; padding: 20px;
+  display: flex; flex-direction: column; gap: 16px;
+  align-items: stretch;
+}
+.dash-preview-body::-webkit-scrollbar { width: 3px; }
+.dash-preview-body::-webkit-scrollbar-thumb { background: var(--bg2); border-radius: 4px; }
+
+/* Preview: promo card */
+.prev-promo-card {
+  background: var(--bg2); border: 1px solid var(--line);
+  border-radius: 16px; padding: 20px; width: 100%; max-width: 420px;
+}
+.prev-label {
+  font-size: .62rem; font-weight: 700; letter-spacing: .15em;
+  text-transform: uppercase; color: var(--t3); margin-bottom: 12px;
+}
+.prev-promo-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #ff4d4d; color: #fff;
+  font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 100px; margin-bottom: 10px;
+}
+.prev-promo-badge-dot { width: 5px; height: 5px; background: rgba(255,255,255,.8); border-radius: 50%; }
+.prev-promo-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 700; line-height: 1.1;
+  color: var(--t1); margin-bottom: 10px;
+}
+.prev-promo-title em { font-style: italic; color: var(--sage); }
+.prev-imgs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  border-radius: 10px; overflow: hidden; margin-bottom: 10px;
+}
+.prev-img-feat { grid-column: 1/-1; aspect-ratio: 16/6; }
+.prev-img-sm   { aspect-ratio: 16/9; }
+.prev-imgs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.prev-promo-desc { font-size: .78rem; color: var(--t2); line-height: 1.7; margin-bottom: 10px; }
+.prev-countdown {
+  display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+  padding: 10px 0; border-top: 1px solid var(--line); margin-top: 4px;
+}
+.prev-cd-unit {
+  text-align: center; background: var(--card);
+  border: 1px solid var(--line); border-radius: 7px; padding: 6px 10px; min-width: 44px;
+}
+.prev-cd-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 700; line-height: 1; color: var(--t1);
+}
+.prev-cd-lbl { font-size: .52rem; color: var(--t3); margin-top: 2px; text-transform: uppercase; }
+.prev-cd-sep { font-size: 1.1rem; color: var(--t3); }
+
+/* Preview: slideshow */
+.prev-slideshow-card {
+  background: var(--bg2); border: 1px solid var(--line);
+  border-radius: 16px; padding: 20px; width: 100%; max-width: 420px;
+}
+.prev-slide-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  margin-top: 10px;
+}
+.prev-slide-item {
+  aspect-ratio: 1; border-radius: 8px; overflow: hidden;
+  background: var(--bg3); position: relative;
+}
+.prev-slide-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.prev-slide-caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,.6));
+  padding: 10px 6px 5px;
+  font-size: .6rem; color: rgba(255,255,255,.85); font-weight: 500;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.prev-empty {
+  text-align: center; padding: 32px 20px;
+  color: var(--t3); font-size: .82rem;
+}
+
+
+/* ══════════════════════════════════════════
+   DARK / LIGHT MODE — manual toggle
+   Default: dark. Toggle via icon navbar.
+   data-theme="light" on <html> = light mode
+══════════════════════════════════════════ */
+html[data-theme="light"] {
+  --bg:    #F5F4EF;
+  --bg2:   #EEECEA;
+  --bg3:   #E8E6E1;
+  --card:  #FFFFFF;
+  --line:  rgba(46,43,39,0.1);
+  --line2: rgba(46,43,39,0.06);
+  --t1: #1A1916;
+  --t2: #5A5850;
+  --t3: #9A9890;
+  --sage:  #6B7060;
+  --mist:  #8B9080;
+  --taupe: #8A8278;
+}
+html[data-theme="light"] nav { background: rgba(245,244,239,0.92); }
+html[data-theme="light"] .hero-promo { background: var(--bg2); }
+html[data-theme="light"] .hero-tagline .sr-accent { background: linear-gradient(135deg,var(--sage),var(--mist)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+html[data-theme="light"] .hero-tagline .sr-small { -webkit-text-fill-color:var(--t3); }
+html[data-theme="light"] .ticker { background: var(--bg2); }
+html[data-theme="light"] .accounts { background: var(--bg2); }
+html[data-theme="light"] .acc-card { background: var(--card); }
+html[data-theme="light"] .premium-panel { background: var(--card); }
+html[data-theme="light"] footer { background: var(--bg2); }
+html[data-theme="light"] .dash-overlay { background: var(--bg); }
+html[data-theme="light"] .dash-topbar,
+html[data-theme="light"] .dash-left,
+html[data-theme="light"] .dash-preview-bar { background: var(--bg2); }
+html[data-theme="light"] .dash-right { background: var(--bg3); }
+html[data-theme="light"] .prev-promo-card,
+html[data-theme="light"] .prev-slideshow-card { background: var(--card); }
+html[data-theme="light"] .mn-hero { background: var(--bg2); }
+html[data-theme="light"] .mockup-site { background: var(--bg); }
+html[data-theme="light"] .mn-nav { background: var(--bg2); }
+html[data-theme="light"] .mn-promo-card { background: var(--card); border-color: var(--line); }
+html[data-theme="light"] .mn-h1 { color: var(--t1); }
+html[data-theme="light"] .mn-tagline { color: var(--t2); }
+
+/* Dark mode toggle button */
+.nav-theme-btn {
+  background: none; border: 1px solid var(--line);
+  border-radius: 8px; width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: .9rem; transition: all .2s;
+  color: var(--t2);
+}
+.nav-theme-btn:hover { border-color: var(--sage); background: rgba(197,199,188,.08); }
+
+/* ── PREVIEW TABS ── */
+.prev-tabs {
+  height: 40px; flex-shrink: 0;
+  display: flex; align-items: center; gap: 2px;
+  padding: 0 12px;
+  background: var(--bg2); border-bottom: 1px solid var(--line);
+}
+.prev-tab {
+  padding: 5px 14px; border-radius: 6px;
+  font-size: .72rem; font-weight: 600; letter-spacing: .05em;
+  color: var(--t3); background: none; border: none; cursor: pointer;
+  transition: all .15s;
+}
+.prev-tab:hover { color: var(--t2); background: rgba(197,199,188,.05); }
+.prev-tab.active { background: rgba(197,199,188,.12); color: var(--t1); }
+.prev-tab-badge {
+  margin-left: auto; font-size: .6rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  background: rgba(37,211,102,.12); color: var(--wa);
+  padding: 2px 8px; border-radius: 100px;
+}
+
+.prev-mockup { width: 100%; }
+.prev-hint { font-size: .68rem; color: var(--t3); text-align: center; margin-top: 8px; }
+
+/* ── MINI WEBSITE MOCKUP ── */
+.mockup-browser {
+  background: var(--bg2); border: 1px solid var(--line);
+  border-radius: 12px; overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,.3);
+  width: 100%;
+}
+.mockup-bar {
+  height: 32px; background: var(--bg3);
+  display: flex; align-items: center; gap: 5px; padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.mockup-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.mockup-url {
+  flex: 1; margin: 0 10px;
+  background: rgba(0,0,0,.2); border-radius: 4px;
+  text-align: center; font-size: .6rem; color: var(--t3); padding: 3px 8px;
+}
+.mockup-site {
+  background: var(--bg); overflow: hidden;
+}
+
+/* mini nav */
+.mn-nav {
+  height: 24px; background: rgba(19,19,15,.9);
+  display: flex; align-items: center; gap: 8px; padding: 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+.mn-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: .62rem; font-weight: 700; color: var(--t1);
+}
+.mn-logo em { color: var(--sage); font-style: italic; }
+.mn-links { display: flex; gap: 8px; margin-left: auto; }
+.mn-links span { font-size: .5rem; color: var(--t3); }
+.mn-wa {
+  font-size: .5rem; font-weight: 700; color: #fff;
+  background: var(--wa); padding: 2px 6px; border-radius: 100px; margin-left: 4px;
+}
+
+/* mini hero — 2 col */
+.mn-hero {
+  display: grid; grid-template-columns: 1fr 1fr;
+  background: var(--bg); min-height: 180px;
+}
+.mn-left { padding: 12px 10px 12px 12px; display: flex; flex-direction: column; gap: 5px; }
+.mn-eyebrow { font-size: .44rem; color: var(--t3); letter-spacing: .06em; }
+.mn-h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: .95rem; font-weight: 700; line-height: 1;
+  color: var(--t1); letter-spacing: -.3px;
+}
+.mn-h1 em { color: var(--sage); font-style: italic; }
+.mn-tagline { font-family: 'Cormorant Garamond', serif; font-size: .6rem; font-style: italic; color: var(--t2); }
+.mn-desc { font-size: .44rem; color: var(--t3); line-height: 1.5; max-width: 120px; }
+.mn-btns { display: flex; gap: 4px; margin-top: 2px; }
+.mn-btn-wa { font-size: .44rem; font-weight: 700; background: var(--wa); color: #fff; padding: 3px 7px; border-radius: 100px; }
+.mn-btn-out { font-size: .44rem; color: var(--t2); padding: 3px 7px; border-radius: 100px; border: 1px solid var(--line); }
+.mn-stats { display: flex; gap: 6px; margin-top: 4px; }
+.mn-stats span { font-size: .42rem; color: var(--t3); }
+
+/* mini right: promo card */
+.mn-right { background: var(--bg2); border-left: 1px solid var(--line); padding: 8px; }
+.mn-promo-card {
+  background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; padding: 8px; height: 100%;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.mn-promo-badge {
+  font-size: .42rem; font-weight: 700; background: #ff4d4d; color: #fff;
+  padding: 1px 6px; border-radius: 100px; width: fit-content; letter-spacing: .05em;
+}
+.mn-promo-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: .72rem; font-weight: 700; line-height: 1.1; color: var(--t1);
+}
+.mn-promo-title em { color: var(--sage); font-style: italic; }
+.mn-promo-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; border-radius: 4px; overflow: hidden; }
+.mn-img-feat { grid-column: 1/-1; aspect-ratio: 16/5; }
+.mn-img-sm   { aspect-ratio: 4/3; }
+.mn-promo-imgs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mn-promo-desc { font-size: .42rem; color: var(--t2); line-height: 1.4; }
+.mn-countdown { display: flex; gap: 3px; align-items: center; }
+.mn-cd { background: var(--bg3); border-radius: 3px; padding: 2px 4px; text-align: center; }
+.mn-cdn { font-family: 'Cormorant Garamond', serif; font-size: .6rem; font-weight: 700; color: var(--t1); line-height: 1; }
+.mn-cdl { font-size: .35rem; color: var(--t3); }
+.mn-countdown span { font-size: .6rem; color: var(--t3); }
+.mn-wa-btn {
+  font-size: .44rem; font-weight: 700; background: var(--wa); color: #fff;
+  padding: 3px 8px; border-radius: 100px; text-align: center; margin-top: auto;
+}
+
+
+
+/* ── SLIDESHOW SECTION ── */
+/* ══ SLIDESHOW LOOKBOOK ══ */
+.slideshow-wrap { padding: 80px 0; overflow: hidden; }
+.sw-inner { padding: 0 8%; }
+.sw-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 32px; gap: 20px; flex-wrap: wrap;
+}
+.sw-sub { font-size: .84rem; color: var(--t3); margin-top: 6px; }
+.sw-wa-btn {
+  background: var(--wa); color: #fff;
+  padding: 10px 22px; border-radius: 100px;
+  font-size: .82rem; font-weight: 700; white-space: nowrap;
+  text-decoration: none; transition: opacity .2s; flex-shrink: 0;
+}
+.sw-wa-btn:hover { opacity: .88; }
+
+.slide-track-wrap {
+  position: relative;
+  /* full bleed track */
+  margin: 0 -8%;
+  padding: 0 8%;
+}
+.slide-track {
+  display: flex; gap: 14px;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; cursor: grab;
+  padding: 4px 8% 16px;
+  margin: 0 -8%;
+}
+.slide-track::-webkit-scrollbar { display: none; }
+.slide-track.dragging { cursor: grabbing; scroll-snap-type: none; }
+.slide-item {
+  width: 220px; height: 260px; flex-shrink: 0;
+  border-radius: 16px; overflow: hidden;
+  background: var(--bg3); position: relative;
+  scroll-snap-align: start;
+  transition: transform .25s, box-shadow .25s;
+}
+.slide-item:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.25); }
+.slide-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Arrow buttons */
+.slide-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--card); border: 1px solid var(--line);
+  color: var(--t1); font-size: 1rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .2s; z-index: 10;
+  box-shadow: 0 4px 16px rgba(0,0,0,.2);
+}
+.slide-arrow:hover { background: var(--t1); color: var(--bg); }
+.slide-prev { left: calc(8% - 50px); }
+.slide-next { right: calc(8% - 50px); }
+
+@media (max-width: 768px) {
+  .sw-inner { padding: 0 5%; }
+  .slide-track { padding: 4px 5% 16px; margin: 0 -5%; }
+  .slide-track-wrap { margin: 0 -5%; padding: 0 5%; }
+  .slide-item { width: 160px; height: 200px; }
+  .slide-arrow { display: none; }
+}
+
+/* ══ EVENT MANAGER IN DASHBOARD ══ */
+.ev-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 10px;
+  background: var(--bg); border: 1px solid var(--line);
+  transition: border-color .15s;
+}
+.ev-item.ev-active { border-color: var(--sage); background: rgba(197,199,188,.06); }
+.ev-emoji { font-size: 1.3rem; flex-shrink: 0; }
+.ev-info { flex: 1; min-width: 0; }
+.ev-name { font-size: .82rem; font-weight: 600; color: var(--t1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev-date { font-size: .68rem; color: var(--t3); margin-top: 2px; }
+.ev-active-badge {
+  font-size: .55rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  background: rgba(37,211,102,.15); color: var(--wa);
+  padding: 2px 7px; border-radius: 100px; flex-shrink: 0;
+}
+.ev-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.ev-btn {
+  width: 26px; height: 26px; border-radius: 6px; font-size: .72rem;
+  border: 1px solid var(--line); background: none; color: var(--t2);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all .15s;
+}
+.ev-btn:hover { border-color: var(--sage); color: var(--t1); }
+.ev-btn.ev-btn-del:hover { border-color: #ff6b6b; color: #ff6b6b; background: rgba(255,77,77,.08); }
+.ev-btn.ev-btn-on { border-color: var(--wa); color: var(--wa); background: rgba(37,211,102,.1); }
+
+/* mini event banner preview in right panel */
+.prev-event-banner {
+  display: flex; align-items: center; gap: 12px;
+  background: linear-gradient(135deg, #1a0a2e, #0a1a2e);
+  border-radius: 12px; padding: 14px 16px; flex-wrap: wrap;
+}
+.peb-emoji { font-size: 1.8rem; flex-shrink: 0; animation: bdayBounce 1.2s ease-in-out infinite; }
+.peb-text { flex: 1; min-width: 0; }
+.peb-sub  { font-size: .65rem; color: rgba(255,255,255,.5); margin-bottom: 2px; }
+.peb-name { font-size: .92rem; font-weight: 700; color: #fff; }
+.peb-cd   { display: flex; align-items: center; gap: 4px; }
+.peb-unit { text-align: center; background: rgba(255,255,255,.1); border-radius: 6px; padding: 4px 8px; min-width: 36px; }
+.peb-num  { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; color: #fff; line-height: 1; }
+.peb-lbl  { font-size: .44rem; color: rgba(255,255,255,.4); text-transform: uppercase; }
+.peb-sep  { font-size: 1rem; color: rgba(255,255,255,.3); }
+
+/* prev event list items */
+.prev-ev-row {
+  display: flex; align-items: center; gap: 8px; padding: 7px 10px;
+  border-radius: 8px; background: var(--bg3);
+}
+.prev-ev-row.is-active { background: rgba(197,199,188,.1); border: 1px solid rgba(197,199,188,.2); }
+.prev-ev-em  { font-size: .9rem; }
+.prev-ev-nm  { flex: 1; font-size: .74rem; color: var(--t1); font-weight: 500; }
+.prev-ev-dt  { font-size: .62rem; color: var(--t3); }
+.prev-ev-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--wa); flex-shrink: 0; }
+
+/* ══ VISITOR TABLE IN DASHBOARD ══ */
+.visitor-table-wrap { overflow-x: auto; margin-top: 12px; border-radius: 10px; overflow: hidden; }
+.visitor-table { width: 100%; border-collapse: collapse; font-size: .74rem; }
+.visitor-table thead tr { background: var(--bg3); }
+.visitor-table th {
+  text-align: left; padding: 8px 10px;
+  font-size: .62rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--t3);
+}
+.visitor-table td { padding: 9px 10px; border-bottom: 1px solid var(--line2); color: var(--t1); }
+.visitor-table tr:last-child td { border-bottom: none; }
+.visitor-table tr:hover td { background: rgba(197,199,188,.03); }
+.vt-name { font-weight: 600; max-width: 100px; }
+.vt-phone { color: var(--t2); }
+.vt-city { color: var(--t3); max-width: 80px; }
+.vt-date { color: var(--t3); white-space: nowrap; }
+.vt-wa-link { color: var(--wa); text-decoration: none; font-weight: 600; }
+.vt-wa-link:hover { text-decoration: underline; }
+
+/* ── REMOVE OLD MODAL CSS ── */
+.modal-overlay, .modal, .modal-close, .modal-logo,
+.modal-sub, .form-field, .btn-login-submit, .modal-hint,
+.dashboard, .dash-title, .dash-welcome, .dash-sections,
+.dash-item, .dash-item-left, .dash-item-icon, .dash-item-t,
+.dash-item-s, .dash-item-arr, .dash-logout { display: none !important; }
+
+
+/* ══ VISITOR FARMING FORM ══ */
+.vform-sec { padding: 80px 8%; }
+.vform-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+  max-width: 1100px; margin: 0 auto;
+}
+.vform-desc { font-size: .88rem; color: var(--light-t2); line-height: 1.75; margin: 16px 0 24px; }
+.vform-perks { display: flex; flex-direction: column; gap: 10px; }
+.vform-perk {
+  display: flex; align-items: center; gap: 10px;
+  font-size: .84rem; color: var(--light-t2);
+}
+.vform-perk-ic { font-size: 1rem; }
+
+.vform-card {
+  background: var(--light-card); border: 1px solid var(--light-line);
+  border-radius: 20px; padding: 32px 28px;
+  box-shadow: 0 4px 32px rgba(0,0,0,.06);
+}
+.vform-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 700; color: var(--light-t1); margin-bottom: 4px;
+}
+.vform-card-sub { font-size: .78rem; color: var(--light-t2); margin-bottom: 24px; }
+.vform-field { margin-bottom: 14px; }
+.vform-field label { display: block; font-size: .72rem; font-weight: 600; color: var(--light-t2); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+.vform-input {
+  width: 100%; background: var(--light-bg);
+  border: 1.5px solid var(--light-line); border-radius: 10px;
+  padding: 11px 14px; font-size: .88rem; color: var(--light-t1);
+  font-family: 'DM Sans', sans-serif; outline: none; transition: border-color .2s;
+}
+.vform-input:focus { border-color: rgba(107,112,96,.4); }
+.vform-input.err { border-color: #e03535; }
+.vform-input-wa { display: flex; }
+.vform-prefix {
+  background: var(--light-bg2); border: 1.5px solid var(--light-line); border-right: none;
+  padding: 11px 12px; font-size: .84rem; color: var(--light-t2); border-radius: 10px 0 0 10px;
+  display: flex; align-items: center;
+}
+.vform-input-noradius { border-radius: 0 10px 10px 0; flex: 1; }
+.vform-submit {
+  width: 100%; padding: 13px; margin-top: 8px;
+  background: var(--light-t1); color: #fff;
+  border: none; border-radius: 12px; font-size: .9rem; font-weight: 700;
+  cursor: pointer; font-family: 'DM Sans', sans-serif; transition: opacity .2s;
+}
+.vform-submit:hover { opacity: .88; }
+.vform-submit:disabled { opacity: .5; cursor: not-allowed; }
+.vform-err { font-size: .76rem; color: #e03535; margin-top: 8px; min-height: 16px; }
+.vform-ok {
+  display: flex; align-items: center; gap: 10px; margin-top: 14px;
+  padding: 14px 16px; border-radius: 12px;
+  background: rgba(37,211,102,.08); border: 1px solid rgba(37,211,102,.2);
+}
+.vform-ok-ic { font-size: 1.3rem; }
+.vform-ok span:last-child { font-size: .84rem; color: var(--light-t1); }
+.vform-privacy { font-size: .68rem; color: var(--light-t3); margin-top: 12px; text-align: center; }
+
+@media (max-width: 768px) {
+  .vform-inner { grid-template-columns: 1fr; gap: 32px; }
+  .vform-sec { padding: 60px 5%; }
+}
+
+/* dark mode overrides for vform */
+html:not([data-theme="light"]) .vform-card { background: var(--card); border-color: var(--line); box-shadow: none; }
+html:not([data-theme="light"]) .vform-card-title { color: var(--t1); }
+html:not([data-theme="light"]) .vform-card-sub { color: var(--t2); }
+html:not([data-theme="light"]) .vform-input { background: var(--bg2); border-color: var(--line); color: var(--t1); }
+html:not([data-theme="light"]) .vform-input:focus { border-color: rgba(197,199,188,.3); }
+html:not([data-theme="light"]) .vform-prefix { background: var(--bg3); border-color: var(--line); color: var(--t3); }
+html:not([data-theme="light"]) .vform-field label { color: var(--t3); }
+html:not([data-theme="light"]) .vform-submit { background: var(--t1); color: var(--bg); }
+html:not([data-theme="light"]) .vform-desc { color: var(--t2); }
+html:not([data-theme="light"]) .vform-perk { color: var(--t2); }
+html:not([data-theme="light"]) .vform-ok span:last-child { color: var(--t1); }
+html:not([data-theme="light"]) .vform-privacy { color: var(--t3); }
+
 </style>
 </head>
 <body>
 
-<!-- BIRTHDAY CONFETTI (shown on bday) -->
+<!-- CONFETTI -->
 <div class="bday-confetti" id="bdayConfetti"></div>
 
-<!-- BIRTHDAY BANNER -->
+<!-- EVENT COUNTDOWN BANNER -->
 <div class="bday-banner" id="bdayBanner">
   <div class="bday-left">
     <div class="bday-emoji" id="bdayEmoji">🎂</div>
     <div class="bday-text">
       <div class="bday-sub" id="bdaySub">Menghitung hari menuju</div>
-      <div class="bday-msg" id="bdayMsg">
-        Ulang Tahun <span id="bdayName">Sayang</span> 🎉
-      </div>
+      <div class="bday-msg" id="bdayMsg">Ulang Tahun <span id="bdayName">Sayang</span> 🎉</div>
     </div>
   </div>
   <div class="bday-countdown" id="bdayCountdown">
@@ -986,7 +1744,7 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding: 52px
     <span class="bday-sep">:</span>
     <div class="bday-unit"><div class="bday-num" id="bdayS">00</div><div class="bday-lbl">Detik</div></div>
   </div>
-  <button class="bday-close" onclick="document.getElementById('bdayBanner').classList.remove('show')" title="Tutup">✕</button>
+  <button class="bday-close" onclick="closeBanner()" title="Tutup">✕</button>
 </div>
 
 <!-- FLOAT WA -->
@@ -994,114 +1752,371 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding: 52px
   💬<span class="wa-tip">Chat WA Sekarang, Bess!</span>
 </a>
 
-<!-- DASHBOARD MODAL -->
-<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal()">✕</button>
+<!-- ═══════════════════════════════════════════
+     DASHBOARD OVERLAY  v7
+     30% settings | 70% live preview
+════════════════════════════════════════════ -->
+<div class="dash-overlay" id="dashOverlay">
 
-    <!-- LOGIN FORM -->
-    <div id="loginForm">
-      <div class="modal-logo">buy<span>collection</span></div>
-      <div class="modal-sub">Login untuk kelola konten website kamu</div>
-      <div class="form-field">
+  <!-- TOP BAR -->
+  <div class="dash-topbar">
+    <div class="dash-topbar-logo">buy<span>collection</span> <span style="color:var(--t3);font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:400;font-style:normal">— Admin</span></div>
+    <div class="dash-topbar-right">
+      <span id="dbStatusInline" style="font-size:.7rem;color:var(--t3)"></span>
+      <button class="dash-close-btn" onclick="closeDashboard()">✕ Tutup</button>
+    </div>
+  </div>
+
+  <!-- LOGIN SCREEN -->
+  <div class="dash-login-screen" id="dashLoginScreen">
+    <div class="dash-login-card">
+      <div class="dash-login-title">Dashboard</div>
+      <div class="dash-login-sub">Login untuk kelola konten website</div>
+      <div class="dash-input-row">
         <label>Username</label>
-        <input type="text" id="loginUser" placeholder="admin" autocomplete="off">
+        <input class="dash-input" id="dlUser" type="text" placeholder="admin" autocomplete="username">
       </div>
-      <div class="form-field">
+      <div class="dash-input-row">
         <label>Password</label>
-        <input type="password" id="loginPass" placeholder="••••••••">
+        <input class="dash-input" id="dlPass" type="password" placeholder="••••••••" autocomplete="current-password">
       </div>
-      <button class="btn-login-submit" onclick="doLogin()">Masuk ke Dashboard</button>
-      <div class="modal-hint">⚡ Login khusus admin toko</div>
+      <div id="dlErr" style="font-size:.76rem;color:#ff6b6b;margin-top:6px;display:none">Username atau password salah</div>
+      <button class="dash-login-btn" onclick="doDashLogin()">Masuk →</button>
+    </div>
+  </div>
+
+  <!-- MAIN: left 30% + right 70% -->
+  <div class="dash-main" id="dashMain">
+
+    <!-- ─── LEFT: SETTINGS ─── -->
+    <div class="dash-left">
+
+      <!-- Tab nav -->
+      <div class="dash-nav-tabs">
+        <button class="dash-nav-tab active" onclick="switchDashTab('promo',this)">Promo</button>
+        <button class="dash-nav-tab" onclick="switchDashTab('produk',this)">Produk</button>
+        <button class="dash-nav-tab" onclick="switchDashTab('testi',this)">Testimoni</button>
+        <button class="dash-nav-tab" onclick="switchDashTab('toko',this)">Toko</button>
+        <button class="dash-nav-tab" onclick="switchDashTab('events',this)">🎉</button>
+        <button class="dash-nav-tab" onclick="switchDashTab('pengunjung',this)">👥</button>
+      </div>
+
+      <!-- ── TAB: PROMO ── -->
+      <div class="dash-panel active" id="dtab-promo">
+        <div class="dash-section-label">Info Promo</div>
+        <div class="ds-input-row">
+          <div class="ds-input-label">Judul baris 1</div>
+          <input class="ds-input" id="ds-ptitle1" placeholder="Self Reward" oninput="previewPromo()">
+        </div>
+        <div class="ds-input-row">
+          <div class="ds-input-label">Judul baris 2</div>
+          <input class="ds-input" id="ds-ptitle2" placeholder="Mulai 15 Ribuan" oninput="previewPromo()">
+        </div>
+        <div class="ds-input-row">
+          <div class="ds-input-label">Deskripsi</div>
+          <textarea class="ds-input" id="ds-pdesc" rows="3" placeholder="Deskripsi promo..." oninput="previewPromo()" style="resize:vertical"></textarea>
+        </div>
+
+        <div class="dash-section-label" style="margin-top:12px">Countdown</div>
+        <div class="ds-row-2">
+          <div class="ds-input-row">
+            <div class="ds-input-label">Tanggal (DD/MM/YYYY)</div>
+            <input class="ds-input" id="ds-pdate" placeholder="31/03/2026" oninput="previewPromo()">
+          </div>
+          <div class="ds-input-row">
+            <div class="ds-input-label">Pukul</div>
+            <input class="ds-input" id="ds-ptime" placeholder="21:00" oninput="previewPromo()">
+          </div>
+        </div>
+        <div class="ds-toggle-row">
+          <div>
+            <div class="ds-label">Status Promo</div>
+            <div class="ds-sub" style="font-size:.7rem;color:var(--t3)">Tampilkan / sembunyikan</div>
+          </div>
+          <label class="ds-toggle">
+            <input type="checkbox" id="ds-pactive" checked onchange="previewPromo()">
+            <span class="ds-toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="dash-section-label" style="margin-top:12px">Foto Promo (3 foto)</div>
+        <div id="ds-promoPhotos" class="ph-list"></div>
+        <button class="ds-save-btn" onclick="savePromo()">Simpan Promo →</button>
+      </div>
+
+      <!-- ── TAB: PRODUK ── -->
+      <div class="dash-panel" id="dtab-produk">
+        <div class="dash-section-label">Foto Produk (slideshow)</div>
+        <div style="font-size:.74rem;color:var(--t3);margin-bottom:10px;line-height:1.6">Tambah URL foto produk. Muncul sebagai slideshow di halaman utama.</div>
+        <div id="ds-produkList" class="ph-list"></div>
+        <button class="ph-add-btn" onclick="addPhotoRow('produk')">+ Tambah foto produk</button>
+        <button class="ds-save-btn" style="margin-top:12px" onclick="saveProdukPhotos()">Simpan Foto Produk →</button>
+      </div>
+
+      <!-- ── TAB: TESTIMONI ── -->
+      <div class="dash-panel" id="dtab-testi">
+        <div class="dash-section-label">Foto Testimoni (slideshow)</div>
+        <div style="font-size:.74rem;color:var(--t3);margin-bottom:10px;line-height:1.6">Tambah screenshot testimoni pelanggan.</div>
+        <div id="ds-testiList" class="ph-list"></div>
+        <button class="ph-add-btn" onclick="addPhotoRow('testi')">+ Tambah foto testimoni</button>
+        <button class="ds-save-btn" style="margin-top:12px" onclick="saveTestiPhotos()">Simpan Testimoni →</button>
+      </div>
+
+      <!-- ── TAB: TOKO ── -->
+      <div class="dash-panel" id="dtab-toko">
+        <div class="dash-section-label">Kontak</div>
+        <div class="ds-input-row">
+          <div class="ds-input-label">Nomor WhatsApp</div>
+          <input class="ds-input" id="ds-wa" placeholder="6285782744498">
+        </div>
+
+        <div class="dash-section-label" style="margin-top:12px">Info Toko</div>
+        <div class="ds-input-row">
+          <div class="ds-input-label">Jam Buka</div>
+          <input class="ds-input" id="ds-jam" placeholder="Senin–Sabtu 09.00–21.00">
+        </div>
+        <div class="ds-input-row">
+          <div class="ds-input-label">Tagline Hero</div>
+          <input class="ds-input" id="ds-tagline" placeholder="Jangan Lupa Self Reward!">
+        </div>
+        <div class="ds-input-row">
+          <div class="ds-input-label">Deskripsi Hero</div>
+          <textarea class="ds-input" id="ds-desc" rows="3" style="resize:vertical"></textarea>
+        </div>
+        <button class="ds-save-btn" onclick="saveToko()">Simpan Info Toko →</button>
+      </div>
+
+      <!-- ── TAB: EVENTS ── -->
+      <div class="dash-panel" id="dtab-events">
+        <div class="dash-section-label">Event & Countdown Banner</div>
+        <div style="font-size:.74rem;color:var(--t3);margin-bottom:12px;line-height:1.6">
+          Pilih event yang aktif — banner countdown otomatis muncul di website.
+        </div>
+
+        <!-- Event list -->
+        <div id="eventListEl"></div>
+
+        <!-- Add new event -->
+        <button class="ph-add-btn" onclick="addNewEvent()" style="margin-top:8px">+ Tambah event baru</button>
+
+        <!-- Edit form (shown inline) -->
+        <div id="eventEditForm" style="display:none;margin-top:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px">
+          <div class="dash-section-label" style="margin-top:0">Edit Event</div>
+          <div class="ds-row-2">
+            <div class="ds-input-row">
+              <div class="ds-input-label">Emoji</div>
+              <input class="ds-input" id="evEmoji" placeholder="🎂" maxlength="4">
+            </div>
+            <div class="ds-input-row">
+              <div class="ds-input-label">Tampil berapa hari sebelum</div>
+              <input class="ds-input" id="evDaysBefore" type="number" placeholder="7" min="1" max="60">
+            </div>
+          </div>
+          <div class="ds-input-row">
+            <div class="ds-input-label">Label kecil (contoh: Menghitung hari menuju)</div>
+            <input class="ds-input" id="evLabel" placeholder="Menghitung hari menuju">
+          </div>
+          <div class="ds-input-row">
+            <div class="ds-input-label">Nama event</div>
+            <input class="ds-input" id="evName" placeholder="Ramadhan Kareem 1447H">
+          </div>
+          <div class="ds-input-row">
+            <div class="ds-input-label">Tanggal (DD/MM/YYYY)</div>
+            <input class="ds-input" id="evDate" placeholder="01/03/2027">
+          </div>
+          <div class="ds-input-row">
+            <div class="ds-input-label">Pesan di hari H</div>
+            <input class="ds-input" id="evCelebrate" placeholder="Ramadhan Mubarak! 🌙">
+          </div>
+          <div style="display:flex;gap:8px;margin-top:4px">
+            <button class="ds-save-btn" style="flex:1;margin:0" onclick="saveEventEdit()">Simpan →</button>
+            <button class="ds-save-btn secondary" style="flex:1;margin:0" onclick="cancelEventEdit()">Batal</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TAB: PENGUNJUNG ── -->
+      <div class="dash-panel" id="dtab-pengunjung">
+        <div class="dash-section-label">Data BesBuy Terdaftar</div>
+        <div style="font-size:.74rem;color:var(--t3);margin-bottom:12px;line-height:1.6">Pengunjung yang daftar via form website. Klik nomor WA untuk langsung chat.</div>
+        <div class="ds-row" style="justify-content:flex-start;gap:8px;padding:0;margin-bottom:12px">
+          <button class="ds-save-btn" style="flex:1;margin:0" onclick="loadVisitorList()">Refresh Data</button>
+          <button class="ds-save-btn secondary" style="flex:1;margin:0" onclick="exportVisitorCSV()">Export CSV</button>
+        </div>
+        <div id="visitorSummary" style="font-size:.76rem;color:var(--t3);margin-bottom:8px">—</div>
+      </div>
+
+      <!-- Spacer + logout -->
+      <div style="flex:1"></div>
+      <button class="dash-logout-btn" onclick="doDashLogout()">Keluar dari Dashboard</button>
     </div>
 
-    <!-- DASHBOARD -->
-    <div class="dashboard" id="dashboardView">
-      <div class="dash-title">Dashboard</div>
-      <div class="dash-welcome" id="dashWelcome">Selamat datang, Admin 👋</div>
-      <div class="dash-sections">
-        <div class="dash-item" onclick="dashEdit('tagline')">
-          <div class="dash-item-left">
-            <div class="dash-item-icon">✏️</div>
-            <div>
-              <div class="dash-item-t">Edit Tagline</div>
-              <div class="dash-item-s">Ubah tagline hero website</div>
-            </div>
-          </div>
-          <span class="dash-item-arr">→</span>
-        </div>
-        <div class="dash-item" onclick="dashEdit('wa')">
-          <div class="dash-item-left">
-            <div class="dash-item-icon">📱</div>
-            <div>
-              <div class="dash-item-t">Nomor WhatsApp</div>
-              <div class="dash-item-s">Ganti nomor WA order</div>
-            </div>
-          </div>
-          <span class="dash-item-arr">→</span>
-        </div>
-        <div class="dash-item" onclick="dashEdit('headline')">
-          <div class="dash-item-left">
-            <div class="dash-item-icon">🖊️</div>
-            <div>
-              <div class="dash-item-t">Headline Hero</div>
-              <div class="dash-item-s">Edit teks utama halaman</div>
-            </div>
-          </div>
-          <span class="dash-item-arr">→</span>
-        </div>
-        <div class="dash-item" onclick="dashEdit('desc')">
-          <div class="dash-item-left">
-            <div class="dash-item-icon">📝</div>
-            <div>
-              <div class="dash-item-t">Deskripsi Toko</div>
-              <div class="dash-item-s">Edit about / deskripsi singkat</div>
-            </div>
-          </div>
-          <span class="dash-item-arr">→</span>
-        </div>
-        <div class="dash-item" onclick="dashEdit('jam')">
-          <div class="dash-item-left">
-            <div class="dash-item-icon">🕐</div>
-            <div>
-              <div class="dash-item-t">Info Jam Buka</div>
-              <div class="dash-item-s">Update jam & status toko</div>
-            </div>
-          </div>
-          <span class="dash-item-arr">→</span>
-        </div>
-        <div class="dash-item" onclick="dashEditPromo()">
-          <div class="dash-item-left">
-            <div class="dash-item-icon">🔥</div>
-            <div>
-              <div class="dash-item-t">Promo Hari Ini</div>
-              <div class="dash-item-s">Judul, deskripsi & durasi countdown</div>
-            </div>
-          </div>
-          <span class="dash-item-arr">→</span>
-        </div>
-        <div class="dash-item" onclick="dashEditPromoStatus()">
-          <div class="dash-item-left">
-            <div class="dash-item-icon">📢</div>
-            <div>
-              <div class="dash-item-t">Status Promo</div>
-              <div class="dash-item-s">Aktifkan / nonaktifkan promo</div>
-            </div>
-          </div>
-          <span class="dash-item-arr">→</span>
-        </div>
-        <div class="dash-item" onclick="dashEditImages()">
-          <div class="dash-item-left">
-            <div class="dash-item-icon">🖼️</div>
-            <div>
-              <div class="dash-item-t">Foto Promo</div>
-              <div class="dash-item-s">Ganti URL gambar produk promo</div>
-            </div>
-          </div>
-          <span class="dash-item-arr">→</span>
-        </div>
+    <!-- ─── RIGHT: LIVE PREVIEW ─── -->
+    <div class="dash-right">
+      <div class="dash-preview-bar">
+        <span class="dpb-dot"></span>
+        <span>Live Preview</span>
+        &nbsp;— perubahan tampil langsung sebelum disimpan
       </div>
-      <button class="dash-logout" onclick="doLogout()">Keluar dari Dashboard</button>
+      <!-- Preview mode tabs -->
+      <div class="prev-tabs">
+        <button class="prev-tab active" onclick="switchPrevTab('hero',this)">Hero</button>
+        <button class="prev-tab" onclick="switchPrevTab('promo',this)">Promo</button>
+        <button class="prev-tab" onclick="switchPrevTab('produk',this)">Produk</button>
+        <button class="prev-tab" onclick="switchPrevTab('testi',this)">Testimoni</button>
+        <div class="prev-tab-badge">Live</div>
+      </div>
+
+      <div class="dash-preview-body" id="dashPreviewBody">
+
+        <!-- ═══ HERO PREVIEW ═══ -->
+        <div class="prev-mockup" id="prevTabHero">
+          <!-- Mockup browser frame -->
+          <div class="mockup-browser">
+            <div class="mockup-bar">
+              <span class="mockup-dot" style="background:#ff5f57"></span>
+              <span class="mockup-dot" style="background:#febc2e"></span>
+              <span class="mockup-dot" style="background:#28c840"></span>
+              <div class="mockup-url">buycollection.id</div>
+            </div>
+            <!-- Mini website inside -->
+            <div class="mockup-site">
+              <!-- mini nav -->
+              <div class="mn-nav">
+                <div class="mn-logo">buy<em>collection</em></div>
+                <div class="mn-links">
+                  <span>Promo</span><span>Tentang</span><span>Akun</span>
+                </div>
+                <div class="mn-wa">WA</div>
+              </div>
+              <!-- mini hero -->
+              <div class="mn-hero">
+                <div class="mn-left">
+                  <div class="mn-eyebrow">Outfit Store Bekasi · Since 2017</div>
+                  <div class="mn-h1">Simple.<br><em>Stylish.</em><br>Affordable.</div>
+                  <div class="mn-tagline"><em>Jangan Lupa Self Reward!</em></div>
+                  <div class="mn-desc" id="mnDesc">Toko baju favorit Bekasi Timur sejak 2017.</div>
+                  <div class="mn-btns">
+                    <span class="mn-btn-wa">WA Order</span>
+                    <span class="mn-btn-out">Tentang</span>
+                  </div>
+                  <div class="mn-stats">
+                    <span>11K+ IG</span><span>Since 2017</span><span>5.0 ⭐</span>
+                  </div>
+                </div>
+                <div class="mn-right">
+                  <!-- mini promo card -->
+                  <div class="mn-promo-card">
+                    <div class="mn-promo-badge">Promo Hari Ini</div>
+                    <div class="mn-promo-title" id="mnPromoTitle">Self Reward<br><em>Mulai 15 Ribuan</em></div>
+                    <div class="mn-promo-imgs">
+                      <div class="mn-img-feat"><img id="mnImg0" src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?w=400&auto=format&fit=crop&q=60" alt=""></div>
+                      <div class="mn-img-sm"><img id="mnImg1" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=200&auto=format&fit=crop&q=60" alt=""></div>
+                      <div class="mn-img-sm"><img id="mnImg2" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop&q=60" alt=""></div>
+                    </div>
+                    <div class="mn-promo-desc" id="mnDesc2">Spesial buat para Bess!</div>
+                    <div class="mn-countdown">
+                      <div class="mn-cd"><div class="mn-cdn" id="mnD">00</div><div class="mn-cdl">Hari</div></div>
+                      <span>:</span>
+                      <div class="mn-cd"><div class="mn-cdn" id="mnH">00</div><div class="mn-cdl">Jam</div></div>
+                      <span>:</span>
+                      <div class="mn-cd"><div class="mn-cdn" id="mnM">00</div><div class="mn-cdl">Mnt</div></div>
+                    </div>
+                    <div class="mn-wa-btn">Chat WA</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="prev-hint">Preview tampilan website saat dibuka pengunjung</div>
+        </div>
+
+        <!-- ═══ PROMO DETAIL PREVIEW ═══ -->
+        <div class="prev-mockup" id="prevTabPromo" style="display:none">
+          <div class="prev-promo-card" id="prevPromoCard">
+            <div class="prev-label">Preview Promo Card</div>
+            <div class="prev-promo-badge"><span class="prev-promo-badge-dot"></span> <span id="prevActiveLbl">Aktif</span></div>
+            <div class="prev-promo-title" id="prevTitle">Self Reward<br><em>Mulai 15 Ribuan</em></div>
+            <div class="prev-imgs" id="prevImgs">
+              <div class="prev-img-feat"><img id="prevImg0" src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?w=600&auto=format&fit=crop&q=80" alt=""></div>
+              <div class="prev-img-sm"><img id="prevImg1" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&auto=format&fit=crop&q=80" alt=""></div>
+              <div class="prev-img-sm"><img id="prevImg2" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&auto=format&fit=crop&q=80" alt=""></div>
+            </div>
+            <div class="prev-promo-desc" id="prevDesc">Spesial buat para Bess! Promo pilihan koleksi terbaru harga ekstra hemat.</div>
+            <div class="prev-countdown" id="prevCountdown">
+              <div class="prev-cd-unit"><div class="prev-cd-num" id="pcdD">00</div><div class="prev-cd-lbl">Hari</div></div>
+              <span class="prev-cd-sep">:</span>
+              <div class="prev-cd-unit"><div class="prev-cd-num" id="pcdH">00</div><div class="prev-cd-lbl">Jam</div></div>
+              <span class="prev-cd-sep">:</span>
+              <div class="prev-cd-unit"><div class="prev-cd-num" id="pcdM">00</div><div class="prev-cd-lbl">Menit</div></div>
+              <span class="prev-cd-sep">:</span>
+              <div class="prev-cd-unit"><div class="prev-cd-num" id="pcdS">00</div><div class="prev-cd-lbl">Detik</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ PRODUK PREVIEW ═══ -->
+        <div class="prev-mockup" id="prevTabProduk" style="display:none">
+          <div class="prev-slideshow-card" id="prevProdukCard">
+            <div class="prev-label">Foto Produk</div>
+            <div id="prevProdukEmpty" class="prev-empty">Belum ada foto produk.<br>Tambah URL di tab Produk kiri.</div>
+            <div class="prev-slide-grid" id="prevProdukGrid"></div>
+          </div>
+        </div>
+
+        <!-- ═══ TESTI PREVIEW ═══ -->
+        <div class="prev-mockup" id="prevTabTesti" style="display:none">
+          <div class="prev-slideshow-card" id="prevTestiCard">
+            <div class="prev-label">Foto Testimoni</div>
+            <div id="prevTestiEmpty" class="prev-empty">Belum ada foto testimoni.<br>Tambah URL di tab Testimoni kiri.</div>
+            <div class="prev-slide-grid" id="prevTestiGrid"></div>
+          </div>
+        </div>
+
+        <!-- ═══ EVENTS PREVIEW ═══ -->
+        <div class="prev-mockup" id="prevTabEvents" style="display:none">
+          <div class="prev-promo-card">
+            <div class="prev-label">Event & Countdown Aktif</div>
+            <!-- mini banner preview -->
+            <div class="prev-event-banner" id="prevEventBanner">
+              <div class="peb-emoji" id="prevEvEmoji">🎂</div>
+              <div class="peb-text">
+                <div class="peb-sub" id="prevEvSub">Menghitung hari menuju</div>
+                <div class="peb-name" id="prevEvName">Ulang Tahun Sayang</div>
+              </div>
+              <div class="peb-cd">
+                <div class="peb-unit"><div class="peb-num" id="prevEvD">--</div><div class="peb-lbl">Hari</div></div>
+                <span class="peb-sep">:</span>
+                <div class="peb-unit"><div class="peb-num" id="prevEvH">--</div><div class="peb-lbl">Jam</div></div>
+                <span class="peb-sep">:</span>
+                <div class="peb-unit"><div class="peb-num" id="prevEvM">--</div><div class="peb-lbl">Mnt</div></div>
+              </div>
+            </div>
+            <div class="prev-label" style="margin-top:16px">Semua Event</div>
+            <div id="prevEventList" style="display:flex;flex-direction:column;gap:6px;margin-top:8px"></div>
+          </div>
+        </div>
+
+        <!-- ═══ PENGUNJUNG PREVIEW ═══ -->
+        <div class="prev-mockup" id="prevTabPengunjung" style="display:none">
+          <div class="prev-promo-card">
+            <div class="prev-label">Data Pengunjung Terdaftar</div>
+            <div class="visitor-table-wrap">
+              <table class="visitor-table">
+                <thead>
+                  <tr>
+                    <th>Nama</th><th>Nomor WA</th><th>Kota</th><th>Tgl</th>
+                  </tr>
+                </thead>
+                <tbody id="visitorTbody">
+                  <tr><td colspan="4" style="text-align:center;color:var(--t3);padding:24px">Klik Refresh di kiri untuk muat data</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
   </div>
 </div>
@@ -1117,7 +2132,8 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding: 52px
     <li><a href="#map">Lokasi</a></li>
   </ul>
   <div class="nav-right">
-    <a class="nav-login" href="#" onclick="openModal();return false;">⚙ Dashboard</a>
+    <button class="nav-theme-btn" id="themeToggle" onclick="toggleTheme()" title="Ganti tema">🌙</button>
+    <a class="nav-login" href="#" onclick="openDashboard();return false;">⚙ Dashboard</a>
     <a class="nav-wa" href="https://wa.me/6285782744498?text=Halo!" target="_blank">💬 Order WA</a>
   </div>
   <button class="hamburger" id="hamburger" onclick="toggleMenu()">
@@ -1133,7 +2149,7 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding: 52px
   <a href="#testi" onclick="toggleMenu()">Ulasan</a>
   <a href="#map" onclick="toggleMenu()">Lokasi</a>
   <a class="m-wa" href="https://wa.me/6285782744498?text=Halo!" target="_blank">💬 Order via WA</a>
-  <a class="m-login" href="#" onclick="openModal();toggleMenu();return false;">⚙ Dashboard Admin</a>
+  <a class="m-login" href="#" onclick="openDashboard();toggleMenu();return false;">⚙ Dashboard Admin</a>
 </div>
 
 <!-- HERO -->
@@ -1143,6 +2159,10 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding: 52px
     <div class="hero-eyebrow">
       <span class="live-dot"></span>
       <span>Outfit Store Bekasi · Since 2017</span>
+    </div>
+    <div class="hero-badges">
+      <span class="hbadge hbadge-store">🏠 Offline Home Store</span>
+      <span class="hbadge hbadge-loc">📍 Aren Jaya, Bekasi</span>
     </div>
     <h1 class="hero-h1" id="heroHeadline">
       Simple.<br>
@@ -1174,29 +2194,56 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding: 52px
       <!-- Badge -->
       <div class="hp-badge"><span class="promo-badge-dot"></span> Promo Hari Ini</div>
 
-      <!-- Title -->
-      <h2 class="hp-title" id="promoTitle">Self Reward<br><em>Mulai 15 Ribuan</em></h2>
+      <!-- Title with in-place edit -->
+      <div class="hp-title-wrap">
+        <h2 class="hp-title" id="promoTitle">Self Reward<br><em>Mulai 15 Ribuan</em></h2>
+        <button class="inplace-btn" onclick="dashEditPromo()" title="Edit judul & tanggal promo">&#9998;</button>
+      </div>
 
-      <!-- Images -->
+      <!-- Images with pan/zoom -->
       <div class="hp-imgs" id="promoImgs">
-        <div class="hp-img-wrap hp-featured" onclick="adminEditImg(0)">
-          <img id="promoImg0" src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?w=800&auto=format&fit=crop&q=80" alt="Promo">
-          <span class="promo-img-edit">✏ Ganti</span>
+        <div class="hp-img-wrap hp-featured" id="imgWrap0">
+          <div class="img-canvas" id="imgCanvas0">
+            <img id="promoImg0" src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?w=800&auto=format&fit=crop&q=80" alt="Promo" draggable="false">
+          </div>
+          <div class="img-toolbar" id="imgToolbar0">
+            <button class="itb" onclick="adminEditImg(0)" title="Ganti foto">&#128247;</button>
+            <button class="itb" onclick="imgZoomIn(0)" title="Zoom in">+</button>
+            <button class="itb" onclick="imgZoomOut(0)" title="Zoom out">&#8722;</button>
+            <button class="itb" onclick="imgReset(0)" title="Reset">&#8635;</button>
+          </div>
         </div>
-        <div class="hp-img-wrap" onclick="adminEditImg(1)">
-          <img id="promoImg1" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80" alt="Promo 2">
-          <span class="promo-img-edit">✏ Ganti</span>
+        <div class="hp-img-wrap" id="imgWrap1">
+          <div class="img-canvas" id="imgCanvas1">
+            <img id="promoImg1" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80" alt="Promo 2" draggable="false">
+          </div>
+          <div class="img-toolbar" id="imgToolbar1">
+            <button class="itb" onclick="adminEditImg(1)" title="Ganti foto">&#128247;</button>
+            <button class="itb" onclick="imgZoomIn(1)" title="Zoom in">+</button>
+            <button class="itb" onclick="imgZoomOut(1)" title="Zoom out">&#8722;</button>
+            <button class="itb" onclick="imgReset(1)" title="Reset">&#8635;</button>
+          </div>
         </div>
-        <div class="hp-img-wrap" onclick="adminEditImg(2)">
-          <img id="promoImg2" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&auto=format&fit=crop&q=80" alt="Promo 3">
-          <span class="promo-img-edit">✏ Ganti</span>
+        <div class="hp-img-wrap" id="imgWrap2">
+          <div class="img-canvas" id="imgCanvas2">
+            <img id="promoImg2" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&auto=format&fit=crop&q=80" alt="Promo 3" draggable="false">
+          </div>
+          <div class="img-toolbar" id="imgToolbar2">
+            <button class="itb" onclick="adminEditImg(2)" title="Ganti foto">&#128247;</button>
+            <button class="itb" onclick="imgZoomIn(2)" title="Zoom in">+</button>
+            <button class="itb" onclick="imgZoomOut(2)" title="Zoom out">&#8722;</button>
+            <button class="itb" onclick="imgReset(2)" title="Reset">&#8635;</button>
+          </div>
         </div>
       </div>
 
-      <!-- Desc -->
-      <p class="hp-desc" id="promoDesc">Spesial buat para Bess! Hari ini ada promo pilihan koleksi terbaru dengan harga ekstra hemat. Stok terbatas!
-        <span class="promo-desc-edit" onclick="dashEditPromoDesc()">edit</span>
-      </p>
+      <!-- Desc with in-place edit icon -->
+      <div class="hp-desc-wrap">
+        <p class="hp-desc" id="promoDesc">Spesial buat para Bess! Hari ini ada promo pilihan koleksi terbaru dengan harga ekstra hemat. Stok terbatas!
+          <span class="promo-desc-edit" onclick="dashEditPromoDesc()">edit</span>
+        </p>
+        <button class="inplace-btn" onclick="dashEditPromoDesc()" title="Edit deskripsi">&#9998;</button>
+      </div>
 
       <!-- Status + Countdown -->
       <div class="hp-footer">
@@ -1333,6 +2380,15 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding: 52px
           <div class="acc-cta">Lihat Koleksi</div>
         </a>
 
+        <a class="acc-card acc-threads" href="https://www.threads.net/@buycollection" target="_blank">
+          <div class="acc-icon">🧵</div>
+          <div>
+            <div class="acc-name">Threads</div>
+            <div class="acc-handle">@buycollection</div>
+          </div>
+          <div class="acc-cta">Ikuti Kami</div>
+        </a>
+
         <a class="acc-card acc-main" href="https://maps.app.goo.gl/owUsk3xg7x6N9cTz7" target="_blank">
           <div class="acc-icon">📍</div>
           <div>
@@ -1460,13 +2516,111 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding: 52px
   </div>
 </section>
 
+
+<!-- SLIDESHOW PRODUK & TESTIMONI -->
+<!-- PRODUK LOOKBOOK -->
+<section class="slideshow-wrap sec light-sec" id="slideshow-produk">
+  <div class="sw-inner">
+    <div class="sw-head reveal">
+      <div>
+        <div class="sl">03a — Galeri Produk</div>
+        <h2 class="sh">Koleksi <em>terkini</em></h2>
+        <p class="sw-sub">Geser untuk lihat semua koleksi — update rutin tiap minggu!</p>
+      </div>
+      <a class="sw-wa-btn" href="https://wa.me/6285782744498?text=Halo%20mau%20tanya%20koleksi%20terbaru!" target="_blank">Order via WA →</a>
+    </div>
+    <div class="slide-track-wrap">
+      <div class="slide-track" id="slide-grid-produk">
+<div class="slide-item"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500&auto=format&fit=crop&q=80" loading="lazy" alt=""></div>
+<div class="slide-item"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&auto=format&fit=crop&q=80" loading="lazy" alt=""></div>
+<div class="slide-item"><img src="https://images.unsplash.com/photo-1554568218-0f1715e72254?w=500&auto=format&fit=crop&q=80" loading="lazy" alt=""></div>
+<div class="slide-item"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=500&auto=format&fit=crop&q=80" loading="lazy" alt=""></div>
+<div class="slide-item"><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&auto=format&fit=crop&q=80" loading="lazy" alt=""></div>
+<div class="slide-item"><img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?w=500&auto=format&fit=crop&q=80" loading="lazy" alt=""></div>
+      </div>
+      <button class="slide-arrow slide-prev" onclick="slideScroll('produk',-1)">&#8592;</button>
+      <button class="slide-arrow slide-next" onclick="slideScroll('produk',1)">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTI SLIDESHOW -->
+<section class="slideshow-wrap sec" id="slideshow-testi">
+  <div class="sw-inner">
+    <div class="sw-head reveal">
+      <div>
+        <div class="sl">03b — Kata BesBuy</div>
+        <h2 class="sh">Testimoni <em>pelanggan</em></h2>
+        <p class="sw-sub">Real review dari para Bess — tanpa editan!</p>
+      </div>
+    </div>
+    <div class="slide-track-wrap">
+      <div class="slide-track" id="slide-grid-testi">
+<div class="slide-item"><img src="https://images.unsplash.com/photo-1516575334481-f85287c2c82d?w=500&auto=format&fit=crop&q=80" loading="lazy" alt=""></div>
+<div class="slide-item"><img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=500&auto=format&fit=crop&q=80" loading="lazy" alt=""></div>
+<div class="slide-item"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500&auto=format&fit=crop&q=80" loading="lazy" alt=""></div>
+<div class="slide-item"><img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=500&auto=format&fit=crop&q=80" loading="lazy" alt=""></div>
+      </div>
+      <button class="slide-arrow slide-prev" onclick="slideScroll('testi',-1)">&#8592;</button>
+      <button class="slide-arrow slide-next" onclick="slideScroll('testi',1)">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+<!-- VISITOR FARMING FORM -->
+<section class="vform-sec sec light-sec" id="daftarBess">
+  <div class="vform-inner">
+    <div class="vform-left reveal">
+      <div class="sl">Khusus BesBuy</div>
+      <h2 class="sh">Daftar &amp; dapat<br><em>info promo duluan</em></h2>
+      <p class="vform-desc">Masukkan nama &amp; nomor WA kamu. Buycollection akan kirim info promo, koleksi baru, dan flash sale khusus member — lebih cepat dari siapapun!</p>
+      <div class="vform-perks">
+        <div class="vform-perk"><span class="vform-perk-ic">🔥</span>Info promo sebelum publik</div>
+        <div class="vform-perk"><span class="vform-perk-ic">👗</span>Notif koleksi baru tiap minggu</div>
+        <div class="vform-perk"><span class="vform-perk-ic">⚡</span>Flash sale member only</div>
+        <div class="vform-perk"><span class="vform-perk-ic">🎁</span>Reward khusus pelanggan setia</div>
+      </div>
+    </div>
+    <div class="vform-right reveal" style="transition-delay:.15s">
+      <div class="vform-card" id="vformCard">
+        <div class="vform-card-title">Daftar Sekarang — Gratis!</div>
+        <div class="vform-card-sub">Sudah <span id="vformCount">—</span> BesBuy bergabung</div>
+        <div class="vform-field">
+          <label>Nama kamu</label>
+          <input class="vform-input" id="vfName" type="text" placeholder="Nama kamu..." maxlength="60">
+        </div>
+        <div class="vform-field">
+          <label>Nomor WhatsApp</label>
+          <div class="vform-input-wa">
+            <span class="vform-prefix">+62</span>
+            <input class="vform-input vform-input-noradius" id="vfPhone" type="tel" placeholder="8xxx-xxxx-xxxx" maxlength="15">
+          </div>
+        </div>
+        <div class="vform-field">
+          <label>Kota / Kecamatan</label>
+          <input class="vform-input" id="vfCity" type="text" placeholder="Contoh: Bekasi Timur" maxlength="60">
+        </div>
+        <button class="vform-submit" id="vformSubmit" onclick="submitVisitor()">
+          Daftar Sekarang <span style="margin-left:4px">→</span>
+        </button>
+        <div class="vform-err" id="vformErr"></div>
+        <div class="vform-ok" id="vformOk" style="display:none">
+          <span class="vform-ok-ic">🎉</span>
+          <span id="vformOkMsg">Yeay! Kamu sudah terdaftar, Bess! Nantikan info promo dari kami.</span>
+        </div>
+        <div class="vform-privacy">Kami tidak menyebarkan data kamu. Cuma buat kirim info promo Buycollection.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- MAP -->
 <section class="mapbox sec" id="map">
   <div class="reveal">
     <div class="sl">04 — Lokasi Toko</div>
     <h2 class="sh">Mampir ke<br><em>toko kami</em></h2>
     <div class="map-details">
-      <div class="mdi"><div class="mdi-ic">📍</div><div><div class="mdi-t">Alamat</div><div class="mdi-s" id="storeAddr">Perumnas 3, Bekasi Timur<br>Kota Bekasi, Jawa Barat</div></div></div>
+      <div class="mdi"><div class="mdi-ic">📍</div><div><div class="mdi-t">Alamat</div><div class="mdi-s" id="storeAddr">Jl. Patriot Raya No. 03, Aren Jaya<br>Bekasi Timur, Kota Bekasi, Jawa Barat</div></div></div>
       <div class="mdi"><div class="mdi-ic">🕐</div><div><div class="mdi-t">Jam Buka</div><div class="mdi-s" id="storeJam">Cek Story IG @buycollection<br>untuk info buka/tutup terkini</div></div></div>
       <div class="mdi"><div class="mdi-ic">💬</div><div><div class="mdi-t">Order via WA</div><div class="mdi-s">0857-8274-4498<br>No DM — order only via WA</div></div></div>
       <div class="mdi"><div class="mdi-ic">🚀</div><div><div class="mdi-t">Pengiriman</div><div class="mdi-s">Kirim instan area Bekasi<br>COD &amp; jasa titip tersedia</div></div></div>
@@ -1489,6 +2643,7 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding: 52px
         <a href="https://wa.me/6285782744498" target="_blank" title="WhatsApp">💬</a>
         <a href="https://www.instagram.com/buycollection/" target="_blank" title="Instagram">📸</a>
         <a href="https://www.instagram.com/buy.ofc/" target="_blank" title="buy.ofc Premium">✨</a>
+        <a href="https://www.threads.net/@buycollection" target="_blank" title="Threads">🧵</a>
         <a href="https://www.tiktok.com/@buycollection" target="_blank" title="TikTok">🎵</a>
         <a href="https://maps.app.goo.gl/owUsk3xg7x6N9cTz7" target="_blank" title="Maps">📍</a>
       </div>
@@ -1500,6 +2655,7 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding: 52px
         <li><a href="https://www.instagram.com/buycollection/" target="_blank">@buycollection</a></li>
         <li><a href="https://www.instagram.com/buy.ofc/" target="_blank">@buy.ofc (Premium)</a></li>
         <li><a href="https://www.instagram.com/buycohijab/" target="_blank">@buycohijab</a></li>
+        <li><a href="https://www.threads.net/@buycollection" target="_blank">Threads @buycollection</a></li>
         <li><a href="https://www.tiktok.com/@buycollection" target="_blank">TikTok</a></li>
       </ul>
     </div>
@@ -1560,7 +2716,7 @@ function dbStatusUI(state, msg) {
 
 async function initSupabase() {
   if(SUPABASE_URL === 'GANTI_DENGAN_PROJECT_URL') {
-    dbStatusUI('err', '? Supabase belum dikonfigurasi');
+    dbStatusUI('err', 'Supabase belum dikonfigurasi');
     setTimeout(() => document.getElementById('dbStatus').classList.remove('show'), 6000);
     return;
   }
@@ -1604,7 +2760,9 @@ async function loadPromoFromDB() {
         l.href = l.href.replace(/wa\.me\/\d+/, 'wa.me/'+data.wa_number);
       });
     }
-    dbStatusUI('ok', '? Data dimuat');
+    loadSlideshowFromDB(data);
+    loadEventsFromDB();
+    dbStatusUI('ok', 'Data dimuat');
   } catch(e) {
     dbStatusUI('err', 'Gagal muat data');
     console.error('loadPromoFromDB:', e);
@@ -1618,7 +2776,7 @@ async function saveToDB(updates) {
     const { error } = await db.from(DB_TABLE)
       .upsert({ id: DB_ROW_ID, ...updates, updated_at: new Date().toISOString() });
     if(error) throw error;
-    dbStatusUI('ok', '? Tersimpan!');
+    dbStatusUI('ok', 'Tersimpan!');
     return true;
   } catch(e) {
     dbStatusUI('err', 'Gagal simpan!');
@@ -1739,173 +2897,27 @@ setInterval(updateCountdown, 1000);
 updateCountdown();
 
 
+/* old modal JS removed */
 
-/* ---------------------------------------------
-   MODAL / DASHBOARD
---------------------------------------------- */
-let isAdmin = false;
-
-function openModal() { document.getElementById('modalOverlay').classList.add('open'); }
-function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
-function closeModalOutside(e) {
-  if(e.target === document.getElementById('modalOverlay')) closeModal();
-}
-
-const PASS = 'buycollection2025';
-const USER = 'admin';
-
-function doLogin() {
-  const u = document.getElementById('loginUser').value.trim();
-  const p = document.getElementById('loginPass').value;
-  if(u === USER && p === PASS) {
-    isAdmin = true;
-    document.body.classList.add('admin-mode');
-    document.getElementById('loginForm').style.display = 'none';
-    document.getElementById('dashboardView').style.display = 'block';
-    document.getElementById('dashWelcome').textContent = 'Selamat datang, ' + u + ' ?';
-  } else {
-    document.getElementById('loginPass').style.borderColor = '#ff6b5b';
-    setTimeout(() => document.getElementById('loginPass').style.borderColor = '', 1400);
-  }
-}
-
-function doLogout() {
-  isAdmin = false;
-  document.body.classList.remove('admin-mode');
-  document.getElementById('loginForm').style.display = 'block';
-  document.getElementById('dashboardView').style.display = 'none';
-  document.getElementById('loginUser').value = '';
-  document.getElementById('loginPass').value = '';
-  closeModal();
-}
-
-document.getElementById('loginPass').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
-
-/* -- GENERAL FIELD EDIT -- */
-function dashEdit(field) {
-  const map = {
-    tagline: { el: 'heroTagline', label: 'Tagline Hero' },
-    wa:      { el: null, label: 'Nomor WhatsApp' },
-    desc:    { el: 'heroDesc', label: 'Deskripsi Hero' },
-    jam:     { el: 'storeJam', label: 'Info Jam Buka' },
-  };
-  const f = map[field];
-  if(!f) return;
-
-  if(field === 'wa') {
-    const cur = document.getElementById('heroWaBtn').href.match(/wa\.me\/(\d+)/)?.[1] || '6285782744498';
-    const val = prompt('Masukkan nomor WA baru (format: 628xxx):', cur);
-    if(!val) return;
-    const num = val.replace(/\D/g,'');
-    document.querySelectorAll('a[href*="wa.me"]').forEach(l => {
-      l.href = l.href.replace(/wa\.me\/\d+/, 'wa.me/'+num);
-    });
-    saveToDB({ wa_number: num });
-    notify('? Nomor WA diupdate ke '+num);
-    return;
-  }
-
-  const el = document.getElementById(f.el);
-  const val = prompt('Edit '+f.label+':', el ? el.textContent.trim() : '');
-  if(val === null || !el) return;
-  el.textContent = val;
-  notify('? '+f.label+' diupdate!');
-}
-
-/* -- PROMO EDIT -- */
-function dashEditPromo() {
-  closeModal();
-  setTimeout(function() {
-    var title = prompt('Judul Promo (baris 1 | baris 2 pakai |):', 'Self Reward|Mulai 15 Ribuan');
-    if(title === null) { openModal(); return; }
-    if(title) {
-      var parts = title.split('|');
-      var el = document.getElementById('promoTitle');
-      if(el) el.innerHTML = (parts[0]||'')+'<br><em>'+(parts[1]||'')+'<\/em>';
-    }
-
-    var now = new Date();
-    var todayStr = String(now.getDate()).padStart(2,'0')+'/'+String(now.getMonth()+1).padStart(2,'0')+'/'+now.getFullYear();
-    var endDate = prompt('Promo berakhir tanggal:\n(format DD/MM/YYYY -- contoh: 25/03/2026)\nKosongkan = hari ini', todayStr);
-    if(endDate === null) { openModal(); return; }
-    if(!endDate || !endDate.trim()) endDate = todayStr;
-
-    var endTime = prompt('Pukul berapa promo berakhir?\n(format HH:MM -- contoh: 21:00)', '21:00');
-    if(endTime === null) { openModal(); return; }
-    if(!endTime || !endTime.trim()) endTime = '21:00';
-
-    if(/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(endDate.trim())) {
-      setPromoEnd(endDate.trim(), endTime.trim());
-      updateCountdown();
-    }
-
-    saveToDB({ promo_title: title, promo_end_date: endDate.trim(), promo_end_time: endTime.trim() });
-    notify('Promo diupdate dan tersimpan!');
-    openModal();
-  }, 200);
-}
-
-function dashEditPromoDesc() {
-  const el  = document.getElementById('promoDesc');
-  const cur = el.childNodes[0]?.textContent?.trim() || '';
-  const val = prompt('Edit deskripsi promo:', cur);
-  if(val === null) return;
-  const editSpan = el.querySelector('.promo-desc-edit');
-  el.textContent = val + ' ';
-  if(editSpan) el.appendChild(editSpan);
-  saveToDB({ promo_desc: val });
-  notify('? Deskripsi promo tersimpan!');
-}
-
-function dashEditPromoStatus() {
-  closeModal();
-  setTimeout(() => {
-    const choice = confirm('Klik OK -> AKTIFKAN promo\nKlik Cancel -> NONAKTIFKAN promo');
-    setPromoStatusUI(choice);
-    saveToDB({ promo_active: choice });
-    notify(choice ? '? Promo diaktifkan!' : '? Promo dinonaktifkan');
-    openModal();
-  }, 200);
-}
-
-/* -- IMAGE EDIT -- */
-const SAMPLE_IMGS = [
-  'https://images.unsplash.com/photo-1551232864-3f0890e580d9?w=800&auto=format&fit=crop&q=80',
-  'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&auto=format&fit=crop&q=80',
-  'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&auto=format&fit=crop&q=80',
-  'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&auto=format&fit=crop&q=80',
-  'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=800&auto=format&fit=crop&q=80',
-  'https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?w=800&auto=format&fit=crop&q=80',
-];
-
+/* -- COMPAT STUBS (old inline onclick handlers -> new dashboard) -- */
+function dashEditPromo() { openDashboard(); }
+function dashEditPromoDesc() { openDashboard(); }
 function adminEditImg(idx) {
-  if(!isAdmin) return;
-  const cur = document.getElementById('promoImg'+idx).src;
-  const val = prompt('URL foto promo '+(idx+1)+':\n(Kosongkan & OK untuk foto sample acak)', cur);
-  if(val === null) return;
-  const url = val.trim() || SAMPLE_IMGS[Math.floor(Math.random()*SAMPLE_IMGS.length)];
-  document.getElementById('promoImg'+idx).src = url;
-  saveToDB({ ['img'+idx]: url });
-  notify('? Foto '+(idx+1)+' tersimpan!');
+  if(!dashIsAdmin) return;
+  var cur = document.getElementById('promoImg'+idx);
+  var url = prompt('URL foto promo '+(idx+1)+':', cur ? cur.src : '');
+  if(!url) return;
+  url = url.trim();
+  if(!url) return;
+  if(cur) cur.src = url;
+  var mnImg = document.getElementById('mnImg'+idx);
+  if(mnImg) mnImg.src = url;
+  var prevImg = document.getElementById('prevImg'+idx);
+  if(prevImg) prevImg.src = url;
+  saveToDB(Object.fromEntries([['img'+idx, url]]));
+  notify('Foto '+(idx+1)+' tersimpan!');
 }
 
-function dashEditImages() {
-  closeModal();
-  setTimeout(() => {
-    const updates = {};
-    for(let i=0; i<3; i++) {
-      const cur = document.getElementById('promoImg'+i).src;
-      const val = prompt('URL Foto '+(i+1)+':\n(Kosongkan & OK untuk foto sample acak)', cur);
-      if(val === null) break;
-      const url = val.trim() || SAMPLE_IMGS[Math.floor(Math.random()*SAMPLE_IMGS.length)];
-      document.getElementById('promoImg'+i).src = url;
-      updates['img'+i] = url;
-    }
-    if(Object.keys(updates).length) saveToDB(updates);
-    notify('? Foto promo tersimpan!');
-    openModal();
-  }, 200);
-}
 
 /* -- TOAST NOTIFY -- */
 function notify(msg) {
@@ -1926,80 +2938,1030 @@ function notify(msg) {
   }, 2800);
 }
 
-/* ---------------------------------------------
-   BIRTHDAY COUNTDOWN - 20 Maret 2026
-   Muncul otomatis 7 hari sebelum & hari H
---------------------------------------------- */
-(function bdayInit() {
-  var BDAY_M    = 2;        // 0-indexed: Maret = 2
-  var BDAY_D    = 20;
-  var BDAY_NAME = 'Sayang'; // Ganti nama istri di sini
-  var COLORS    = ['#ffb3f0','#b3d4ff','#fffab3','#ffb3c6','#c9f0ff','#d4ffb3'];
+/* ==============================================
+   EVENT COUNTDOWN ENGINE v2
+   - Multi-event support (birthday, ramadan, sale, etc)
+   - Active event stored in Supabase (events table)
+   - Falls back to localStorage when offline
+   - Banner shows 7 days before & on event day
+============================================== */
+var EVENT_COLORS = ['#ffb3f0','#b3d4ff','#fffab3','#ffb3c6','#c9f0ff','#d4ffb3'];
+var _bannerDismissed = false;
 
-  function getTarget() {
-    var now = new Date();
-    var t = new Date(now.getFullYear(), BDAY_M, BDAY_D, 0, 0, 0);
-    if(t < now && !(now.getMonth() === BDAY_M && now.getDate() === BDAY_D)) {
-      t.setFullYear(t.getFullYear() + 1);
-    }
-    return t;
+/* Default events  -  shown before any DB data loads */
+var eventList = [
+  { id:'bday',      emoji:'\uD83C\uDF82', label:'Menghitung hari menuju',    name:'Ulang Tahun Sayang',        date:'20/03/2026', active:true,  showDaysBefore:7,  celebrateMsg:'Selamat Ulang Tahun, Sayang! \uD83C\uDF82' },
+  { id:'anniv',     emoji:'\uD83C\uDF8A', label:'Anniversary ke-9',          name:'Buycollection 2026',        date:'01/07/2026', active:false, showDaysBefore:14, celebrateMsg:'Happy Anniversary Buycollection! \uD83C\uDF8A' },
+  { id:'ramadan',   emoji:'\uD83C\uDF19', label:'Menyambut',                 name:'Ramadhan Kareem 1447H',     date:'01/03/2027', active:false, showDaysBefore:14, celebrateMsg:'Ramadhan Mubarak! \uD83C\uDF19' },
+  { id:'hrsale',    emoji:'\uD83D\uDCB8', label:'Countdown',                 name:'THR Sale Buycollection',    date:'28/03/2026', active:false, showDaysBefore:7,  celebrateMsg:'THR Sale dimulai hari ini! \uD83D\uDCB8' },
+  { id:'bigsale',   emoji:'\uD83D\uDD25', label:'Persiapkan diri untuk',     name:'Big Sale Akhir Bulan',      date:'31/03/2026', active:false, showDaysBefore:5,  celebrateMsg:'Big Sale dimulai! \uD83D\uDD25' },
+];
+
+function getActiveEvent() {
+  return eventList.find(function(e){ return e.active; }) || null;
+}
+
+function parseDateDDMMYYYY(str) {
+  if(!str) return null;
+  var p = str.split('/');
+  if(p.length < 3) return null;
+  return new Date(parseInt(p[2]), parseInt(p[1])-1, parseInt(p[0]), 0, 0, 0);
+}
+
+function spawnConfetti() {
+  var c = document.getElementById('bdayConfetti');
+  if(!c) return;
+  c.innerHTML = '';
+  for(var i = 0; i < 60; i++) {
+    var s = document.createElement('span');
+    s.style.left              = (Math.random()*100)+'vw';
+    s.style.background        = EVENT_COLORS[Math.floor(Math.random()*EVENT_COLORS.length)];
+    s.style.width             = (Math.random()*8+4)+'px';
+    s.style.height            = (Math.random()*8+4)+'px';
+    s.style.animationDuration = (Math.random()*4+3)+'s';
+    s.style.animationDelay    = (Math.random()*5)+'s';
+    s.style.borderRadius      = Math.random()>0.5 ? '50%' : '2px';
+    c.appendChild(s);
+  }
+}
+
+function closeBanner() {
+  _bannerDismissed = true;
+  var b = document.getElementById('bdayBanner');
+  if(b) b.classList.remove('show');
+}
+
+function pad2(n) { return String(n).padStart(2,'0'); }
+
+function tickEvent() {
+  if(_bannerDismissed) return;
+  var ev = getActiveEvent();
+  if(!ev) return;
+
+  var target = parseDateDDMMYYYY(ev.date);
+  if(!target) return;
+
+  var now      = new Date();
+  var diff     = target - now;
+  var isToday  = (target.getFullYear()===now.getFullYear() && target.getMonth()===now.getMonth() && target.getDate()===now.getDate());
+  var daysLeft = Math.ceil(diff/86400000);
+
+  /* Only show if within showDaysBefore window or today/past */
+  if(!isToday && daysLeft > (ev.showDaysBefore||7) && diff > 0) return;
+
+  var banner = document.getElementById('bdayBanner');
+  if(banner) banner.classList.add('show');
+
+  var elEmoji = document.getElementById('bdayEmoji');
+  var elSub   = document.getElementById('bdaySub');
+  var elMsg   = document.getElementById('bdayMsg');
+  var elCD    = document.getElementById('bdayCountdown');
+
+  if(elEmoji) elEmoji.textContent = ev.emoji || '\uD83C\uDF89';
+
+  if(isToday || diff <= 0) {
+    if(elSub) elSub.textContent = 'Hari ini! \u2728';
+    if(elMsg) elMsg.innerHTML   = ev.celebrateMsg || (ev.name + ' hari ini!');
+    if(elCD)  elCD.style.display = 'none';
+    document.body.classList.add('bday-today');
+    spawnConfetti();
+    return;
   }
 
-  function spawnConfetti() {
-    var c = document.getElementById('bdayConfetti');
-    if(!c) return;
-    for(var i = 0; i < 60; i++) {
-      var s = document.createElement('span');
-      s.style.left              = (Math.random() * 100) + 'vw';
-      s.style.background        = COLORS[Math.floor(Math.random() * COLORS.length)];
-      s.style.width             = (Math.random() * 8 + 4) + 'px';
-      s.style.height            = (Math.random() * 8 + 4) + 'px';
-      s.style.animationDuration = (Math.random() * 4 + 3) + 's';
-      s.style.animationDelay    = (Math.random() * 5) + 's';
-      s.style.borderRadius      = Math.random() > 0.5 ? '50%' : '2px';
-      c.appendChild(s);
+  document.body.classList.remove('bday-today');
+  if(elCD) elCD.style.display = '';
+  if(elSub) elSub.textContent = ev.label || 'Menghitung hari menuju';
+  if(elMsg) elMsg.innerHTML   = ev.name || '';
+
+  var sec = Math.floor(diff/1000);
+  var elD=document.getElementById('bdayD'), elH=document.getElementById('bdayH'),
+      elM=document.getElementById('bdayM'), elS=document.getElementById('bdayS');
+  if(elD) elD.textContent = pad2(Math.floor(sec/86400));
+  if(elH) elH.textContent = pad2(Math.floor((sec%86400)/3600));
+  if(elM) elM.textContent = pad2(Math.floor((sec%3600)/60));
+  if(elS) elS.textContent = pad2(sec%60);
+}
+
+/* Boot event ticker */
+setTimeout(function() { tickEvent(); setInterval(tickEvent, 1000); }, 600);
+
+/* Load events from Supabase */
+async function loadEventsFromDB() {
+  if(!db) return;
+  try {
+    var res = await db.from('events').select('*').order('date_str');
+    if(res.data && res.data.length > 0) {
+      eventList = res.data.map(function(r) {
+        return {
+          id: r.id, emoji: r.emoji||'\uD83C\uDF89',
+          label: r.label||'Menghitung hari menuju',
+          name: r.name||'',
+          date: r.date_str||'',
+          active: !!r.active,
+          showDaysBefore: r.show_days_before||7,
+          celebrateMsg: r.celebrate_msg||''
+        };
+      });
     }
+  } catch(e) { console.log('loadEventsFromDB:', e); }
+}
+
+/* Save single event to DB */
+async function saveEventToDB(ev) {
+  if(!db) { notify('Supabase belum terhubung - tersimpan sementara saja'); return false; }
+  try {
+    var row = {
+      id: ev.id, emoji: ev.emoji, label: ev.label,
+      name: ev.name, date_str: ev.date, active: ev.active,
+      show_days_before: ev.showDaysBefore||7,
+      celebrate_msg: ev.celebrateMsg||''
+    };
+    var res = await db.from('events').upsert(row, { onConflict: 'id' });
+    if(res.error) throw res.error;
+    return true;
+  } catch(e) { console.error('saveEventToDB:', e); return false; }
+}
+
+async function saveAllEventsToDB() {
+  if(!db) return;
+  for(var i=0; i<eventList.length; i++) {
+    await saveEventToDB(eventList[i]);
   }
+}
 
-  function pad(n) { return String(n).padStart(2, '0'); }
 
-  function tick() {
-    var now      = new Date();
-    var isToday  = (now.getMonth() === BDAY_M && now.getDate() === BDAY_D);
-    var target   = getTarget();
-    var diff     = target - now;
-    var daysLeft = Math.ceil(diff / 86400000);
+/* ==============================================
+   IMAGE PAN + ZOOM ENGINE
+   - Drag to pan, toolbar buttons to zoom
+   - State saved per image (imgStates array)
+   - saveToDB called on mouseup/touchend
+============================================== */
+var imgStates = [
+  { scale: 1, tx: 0, ty: 0 },
+  { scale: 1, tx: 0, ty: 0 },
+  { scale: 1, tx: 0, ty: 0 }
+];
+var imgDrag = { active: false, idx: -1, startX: 0, startY: 0, startTx: 0, startTy: 0 };
 
-    if(daysLeft > 7 && !isToday) return;
+function applyImgTransform(idx) {
+  var s = imgStates[idx];
+  var img = document.getElementById('promoImg' + idx);
+  if(!img) return;
+  img.style.transform = 'translate(' + s.tx + 'px,' + s.ty + 'px) scale(' + s.scale + ')';
+}
 
-    var banner = document.getElementById('bdayBanner');
-    if(banner) banner.classList.add('show');
+function imgZoomIn(idx) {
+  imgStates[idx].scale = Math.min(3, imgStates[idx].scale + 0.15);
+  applyImgTransform(idx);
+  saveImgState(idx);
+}
+function imgZoomOut(idx) {
+  imgStates[idx].scale = Math.max(1, imgStates[idx].scale - 0.15);
+  if(imgStates[idx].scale <= 1) { imgStates[idx].tx = 0; imgStates[idx].ty = 0; }
+  applyImgTransform(idx);
+  saveImgState(idx);
+}
+function imgReset(idx) {
+  imgStates[idx] = { scale: 1, tx: 0, ty: 0 };
+  applyImgTransform(idx);
+  saveImgState(idx);
+}
 
-    if(isToday) {
-      var el;
-      el = document.getElementById('bdayEmoji');    if(el) el.textContent = '\uD83C\uDF89';
-      el = document.getElementById('bdaySub');      if(el) el.textContent = 'Hari ini spesial! \u2728';
-      el = document.getElementById('bdayMsg');
-      if(el) el.innerHTML = 'Selamat Ulang Tahun, <span id="bdayName">' + BDAY_NAME + '<\/span>! \uD83C\uDF82';
-      el = document.getElementById('bdayCountdown'); if(el) el.style.display = 'none';
-      document.body.classList.add('bday-today');
-      spawnConfetti();
-      return;
-    }
+function saveImgState(idx) {
+  var s = imgStates[idx];
+  var key = 'img' + idx + '_pos';
+  var val = JSON.stringify({ scale: s.scale, tx: s.tx, ty: s.ty });
+  try { localStorage.setItem(key, val); } catch(e) {}
+}
 
-    var sec = Math.floor(diff / 1000);
-    var el;
-    el = document.getElementById('bdayD');    if(el) el.textContent = pad(Math.floor(sec / 86400));
-    el = document.getElementById('bdayH');    if(el) el.textContent = pad(Math.floor((sec % 86400) / 3600));
-    el = document.getElementById('bdayM');    if(el) el.textContent = pad(Math.floor((sec % 3600) / 60));
-    el = document.getElementById('bdayS');    if(el) el.textContent = pad(sec % 60);
-    el = document.getElementById('bdayName'); if(el) el.textContent = BDAY_NAME;
-    el = document.getElementById('bdaySub');
-    if(el) el.textContent = daysLeft === 1 ? 'Besok hari spesial! \u26A1' : 'Menghitung hari menuju \uD83C\uDF80';
+function loadImgStates() {
+  for(var i = 0; i < 3; i++) {
+    try {
+      var saved = localStorage.getItem('img' + i + '_pos');
+      if(saved) {
+        var p = JSON.parse(saved);
+        imgStates[i] = { scale: p.scale || 1, tx: p.tx || 0, ty: p.ty || 0 };
+        applyImgTransform(i);
+      }
+    } catch(e) {}
   }
+}
 
-  setTimeout(function() { tick(); setInterval(tick, 1000); }, 900);
+function clampTranslate(idx) {
+  var s = imgStates[idx];
+  var wrap = document.getElementById('imgWrap' + idx);
+  if(!wrap) return;
+  var w = wrap.offsetWidth;
+  var h = wrap.offsetHeight;
+  var maxTx = (w * (s.scale - 1)) / 2;
+  var maxTy = (h * (s.scale - 1)) / 2;
+  s.tx = Math.max(-maxTx, Math.min(maxTx, s.tx));
+  s.ty = Math.max(-maxTy, Math.min(maxTy, s.ty));
+}
+
+function setupImgDrag(idx) {
+  var canvas = document.getElementById('imgCanvas' + idx);
+  if(!canvas) return;
+
+  /* MOUSE */
+  canvas.addEventListener('mousedown', function(e) {
+    if(!dashIsAdmin) return;
+    e.preventDefault();
+    imgDrag = { active: true, idx: idx, startX: e.clientX, startY: e.clientY, startTx: imgStates[idx].tx, startTy: imgStates[idx].ty };
+    canvas.classList.add('dragging');
+  });
+
+  /* TOUCH */
+  canvas.addEventListener('touchstart', function(e) {
+    if(!dashIsAdmin) return;
+    var t = e.touches[0];
+    imgDrag = { active: true, idx: idx, startX: t.clientX, startY: t.clientY, startTx: imgStates[idx].tx, startTy: imgStates[idx].ty };
+    canvas.classList.add('dragging');
+  }, { passive: true });
+}
+
+document.addEventListener('mousemove', function(e) {
+  if(!imgDrag.active) return;
+  var i = imgDrag.idx;
+  imgStates[i].tx = imgDrag.startTx + (e.clientX - imgDrag.startX);
+  imgStates[i].ty = imgDrag.startTy + (e.clientY - imgDrag.startY);
+  clampTranslate(i);
+  applyImgTransform(i);
+});
+
+document.addEventListener('mouseup', function() {
+  if(!imgDrag.active) return;
+  var i = imgDrag.idx;
+  imgDrag.active = false;
+  var canvas = document.getElementById('imgCanvas' + i);
+  if(canvas) canvas.classList.remove('dragging');
+  saveImgState(i);
+});
+
+document.addEventListener('touchmove', function(e) {
+  if(!imgDrag.active) return;
+  var t = e.touches[0];
+  var i = imgDrag.idx;
+  imgStates[i].tx = imgDrag.startTx + (t.clientX - imgDrag.startX);
+  imgStates[i].ty = imgDrag.startTy + (t.clientY - imgDrag.startY);
+  clampTranslate(i);
+  applyImgTransform(i);
+}, { passive: true });
+
+document.addEventListener('touchend', function() {
+  if(!imgDrag.active) return;
+  var i = imgDrag.idx;
+  imgDrag.active = false;
+  var canvas = document.getElementById('imgCanvas' + i);
+  if(canvas) canvas.classList.remove('dragging');
+  saveImgState(i);
+});
+
+/* Init drag listeners + restore saved positions */
+document.addEventListener('DOMContentLoaded', function() {
+  for(var i = 0; i < 3; i++) { setupImgDrag(i); }
+  loadImgStates();
+});
+
+/* ==============================================
+   DASHBOARD v7
+   30% settings | 70% live preview
+   + Slideshow produk & testimoni
+   + Dark mode (auto system preference)
+============================================== */
+
+/* --- DARK MODE MANUAL TOGGLE --- */
+var _darkMode = true; // default dark
+function toggleTheme() {
+  _darkMode = !_darkMode;
+  document.documentElement.setAttribute('data-theme', _darkMode ? 'dark' : 'light');
+  document.getElementById('themeToggle').textContent = _darkMode ? '\uD83C\uDF19' : '\u2600\uFE0F';
+  try { localStorage.setItem('bc-theme', _darkMode ? 'dark' : 'light'); } catch(e){}
+}
+(function(){
+  try {
+    var saved = localStorage.getItem('bc-theme');
+    if(saved === 'light') { _darkMode = false; document.documentElement.setAttribute('data-theme','light'); }
+  } catch(e){}
 })();
+
+/* --- DASHBOARD OPEN/CLOSE --- */
+var dashIsAdmin = false;
+
+function openDashboard() {
+  document.getElementById('dashOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeDashboard() {
+  document.getElementById('dashOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* --- LOGIN --- */
+function doDashLogin() {
+  var u = document.getElementById('dlUser').value.trim();
+  var p = document.getElementById('dlPass').value;
+  var err = document.getElementById('dlErr');
+  if(u === 'admin' && p === 'buycollection2025') {
+    dashIsAdmin = true;
+    document.getElementById('dashLoginScreen').style.display = 'none';
+    document.getElementById('dashMain').classList.add('show');
+    initDashPanels();
+  } else {
+    err.style.display = 'block';
+    document.getElementById('dlPass').classList.add('err');
+    setTimeout(function() {
+      err.style.display = 'none';
+      document.getElementById('dlPass').classList.remove('err');
+    }, 2000);
+  }
+}
+function doDashLogout() {
+  dashIsAdmin = false;
+  document.getElementById('dashMain').classList.remove('show');
+  document.getElementById('dashLoginScreen').style.display = 'flex';
+  document.getElementById('dlUser').value = '';
+  document.getElementById('dlPass').value = '';
+  closeDashboard();
+}
+(function() {
+  var dlPass = document.getElementById('dlPass');
+  if(dlPass) dlPass.addEventListener('keydown', function(e) {
+    if(e.key === 'Enter') doDashLogin();
+  });
+})();
+
+/* --- PREVIEW TAB SWITCH (right panel) --- */
+function switchPrevTab(name, btn) {
+  document.querySelectorAll('.prev-tab').forEach(function(t){ t.classList.remove('active'); });
+  if(btn) btn.classList.add('active');
+  var tabs = ['hero','promo','produk','testi','events','pengunjung'];
+  tabs.forEach(function(t){
+    var el = document.getElementById('prevTab'+t.charAt(0).toUpperCase()+t.slice(1));
+    if(el) el.style.display = (t === name) ? '' : 'none';
+  });
+}
+
+/* --- SETTINGS TAB SWITCH (left panel) --- */
+function switchDashTab(name, btn) {
+  document.querySelectorAll('.dash-nav-tab').forEach(function(t) { t.classList.remove('active'); });
+  document.querySelectorAll('.dash-panel').forEach(function(p) { p.classList.remove('active'); });
+  if(btn) btn.classList.add('active');
+  var panel = document.getElementById('dtab-' + name);
+  if(panel) panel.classList.add('active');
+  /* sync right preview tab */
+  var map = { promo:'promo', toko:'hero', produk:'produk', testi:'testi', events:'events', pengunjung:'pengunjung' };
+  var prevName = map[name] || 'hero';
+  switchPrevTab(prevName, null);
+  /* load visitor data when tab opened */
+  if(name === 'pengunjung') loadVisitorList();
+}
+
+/* --- INIT PANELS --- */
+function initDashPanels() {
+  /* Sync theme toggle icon */
+  var thBtn = document.getElementById('themeToggle');
+  if(thBtn) thBtn.textContent = _darkMode ? '\uD83C\uDF19' : '\u2600\uFE0F';
+
+  /* Load current values into promo inputs */
+  var titleEl = document.getElementById('promoTitle');
+  if(titleEl) {
+    var parts = titleEl.innerText.split('\n');
+    document.getElementById('ds-ptitle1').value = parts[0] || '';
+    document.getElementById('ds-ptitle2').value = parts[1] || '';
+  }
+  var descEl = document.getElementById('promoDesc');
+  if(descEl) {
+    var descNode = descEl.childNodes[0];
+    document.getElementById('ds-pdesc').value = descNode ? descNode.textContent.trim() : '';
+  }
+  document.getElementById('ds-pactive').checked = promoActive;
+
+  /* Promo photos */
+  var pPhotos = document.getElementById('ds-promoPhotos');
+  pPhotos.innerHTML = '';
+  for(var i=0; i<3; i++) {
+    var img = document.getElementById('promoImg'+i);
+    addFixedPhotoRow('ds-promoPhotos', i, img ? img.src : '');
+  }
+
+  /* WA / jam / tagline / desc from live page */
+  var waEl = document.getElementById('heroWaBtn');
+  if(waEl) {
+    var m = waEl.href.match(/wa\.me\/(\d+)/);
+    if(m) document.getElementById('ds-wa').value = m[1];
+  }
+  var jamEl = document.getElementById('storeJam');
+  if(jamEl) document.getElementById('ds-jam').value = jamEl.textContent.trim();
+  var tagEl = document.getElementById('heroTagline');
+  if(tagEl) document.getElementById('ds-tagline').value = tagEl.textContent.replace(/\u2726 untuk kamu, Bess/,'').trim();
+  var hdescEl = document.getElementById('heroDesc');
+  if(hdescEl) document.getElementById('ds-desc').value = hdescEl.textContent.trim();
+
+  /* Produk/testi photo lists  -  pre-fill sample if empty */
+  if(photoData.produk.length === 0) {
+    photoData.produk = SAMPLE_PRODUK_URLS.map(function(u){ return {url:u,caption:''}; });
+  }
+  if(photoData.testi.length === 0) {
+    photoData.testi = SAMPLE_TESTI_URLS.map(function(u){ return {url:u,caption:''}; });
+  }
+  renderPhotoList('produk');
+  renderPhotoList('testi');
+  updateSlidePreview('produk');
+  updateSlidePreview('testi');
+
+  /* Start preview countdown */
+  previewPromo();
+  setInterval(tickPreviewCountdown, 1000);
+}
+
+/* --- FIXED 3-SLOT PROMO PHOTOS --- */
+function addFixedPhotoRow(containerId, idx, val) {
+  var container = document.getElementById(containerId);
+  var row = document.createElement('div');
+  row.className = 'ds-input-row';
+  row.innerHTML = '<div class="ds-input-label">Foto ' + (idx+1) + (idx===0?' (banner utama)':'')+  '</div>' +
+    '<input class="ds-input promo-photo-input" data-idx="'+idx+'" value="'+escHtml(val)+'" placeholder="https://i.imgur.com/..." oninput="onPromoPhotoChange('+idx+',this.value)">';
+  container.appendChild(row);
+}
+function onPromoPhotoChange(idx, url) {
+  var u = url.trim();
+  /* update promo tab preview */
+  var img = document.getElementById('prevImg'+idx);
+  if(img && u) img.src = u;
+  /* update hero mini mockup */
+  var mn = document.getElementById('mnImg'+idx);
+  if(mn && u) mn.src = u;
+  /* update live site */
+  var siteImg = document.getElementById('promoImg'+idx);
+  if(siteImg && u) siteImg.src = u;
+}
+
+/* --- DYNAMIC PHOTO LISTS (produk/testi) --- */
+var photoData = { produk: [], testi: [] };
+
+function addPhotoRow(type) {
+  photoData[type].push({ url:'', caption:'' });
+  renderPhotoList(type);
+  updateSlidePreview(type);
+}
+
+function renderPhotoList(type) {
+  var container = document.getElementById('ds-'+type+'List');
+  if(!container) return;
+  container.innerHTML = '';
+  photoData[type].forEach(function(item, i) {
+    var row = document.createElement('div');
+    row.className = 'ph-item';
+    row.innerHTML =
+      '<input class="ds-input" style="flex:1;font-size:.75px;padding:7px 10px" ' +
+        'value="'+escHtml(item.url)+'" placeholder="URL foto..." ' +
+        'oninput="photoData[\''+type+'\']['+i+'].url=this.value;updateSlidePreview(\''+type+'\')">' +
+      '<button class="ph-item-del" onclick="removePhotoRow(\''+type+'\','+i+')">x</button>';
+    container.appendChild(row);
+  });
+}
+
+function removePhotoRow(type, idx) {
+  photoData[type].splice(idx, 1);
+  renderPhotoList(type);
+  updateSlidePreview(type);
+}
+
+function updateSlidePreview(type) {
+  var grid = document.getElementById('prev'+cap(type)+'Grid');
+  if(!grid) return;
+  var emptyEl = document.getElementById('prev'+cap(type)+'Empty');
+  var items = photoData[type].filter(function(p){ return p.url.trim(); });
+  if(emptyEl) emptyEl.style.display = items.length > 0 ? 'none' : '';
+  grid.innerHTML = '';
+  items.forEach(function(item) {
+    var d = document.createElement('div');
+    d.className = 'prev-slide-item';
+    d.innerHTML = '<img src="'+escHtml(item.url)+'" onerror="this.style.opacity=.3" loading="lazy">';
+    grid.appendChild(d);
+  });
+}
+
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function escHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+/* --- PREVIEW PROMO (live update right panel + mini mockup) --- */
+var prevEndTime = null;
+
+function previewPromo() {
+  var t1 = document.getElementById('ds-ptitle1');
+  var t2 = document.getElementById('ds-ptitle2');
+  var desc = document.getElementById('ds-pdesc');
+  var active = document.getElementById('ds-pactive');
+
+  var title1 = (t1 && t1.value) ? t1.value : 'Self Reward';
+  var title2 = (t2 && t2.value) ? t2.value : 'Mulai 15 Ribuan';
+  var titleHTML = escHtml(title1) + '<br><em>' + escHtml(title2) + '</em>';
+
+  /* update promo tab preview */
+  var prevTitle = document.getElementById('prevTitle');
+  if(prevTitle) prevTitle.innerHTML = titleHTML;
+
+  /* update mini mockup */
+  var mnTitle = document.getElementById('mnPromoTitle');
+  if(mnTitle) mnTitle.innerHTML = titleHTML;
+
+  var descVal = desc ? desc.value : '';
+  var prevDescEl = document.getElementById('prevDesc');
+  if(prevDescEl) prevDescEl.textContent = descVal;
+  var mnDesc2 = document.getElementById('mnDesc2');
+  if(mnDesc2) mnDesc2.textContent = descVal || 'Spesial buat para Bess!';
+
+  /* active badge */
+  var activeLbl = document.getElementById('prevActiveLbl');
+  if(activeLbl && active) activeLbl.textContent = active.checked ? 'Aktif' : 'Nonaktif';
+
+  var pdate = document.getElementById('ds-pdate');
+  var ptime = document.getElementById('ds-ptime');
+  if(pdate && pdate.value) {
+    var parts = pdate.value.split('/');
+    if(parts.length===3) {
+      var d=parseInt(parts[0],10), mo=parseInt(parts[1],10)-1, y=parseInt(parts[2],10);
+      var hm=(ptime&&ptime.value||'21:00').split(':');
+      prevEndTime = new Date(y, mo, d, parseInt(hm[0]||21,10), parseInt(hm[1]||0,10), 0);
+    }
+  }
+  var cd = document.getElementById('prevCountdown');
+  if(active && !active.checked) {
+    if(cd) cd.style.display='none';
+  } else {
+    if(cd) cd.style.display='flex';
+  }
+}
+
+function tickPreviewCountdown() {
+  if(!prevEndTime) return;
+  var diff = prevEndTime - new Date();
+  if(diff < 0) diff = 0;
+  var sec = Math.floor(diff/1000);
+  var pad = function(n){ return String(n).padStart(2,'0'); };
+  /* promo tab big countdown */
+  var elD=document.getElementById('pcdD'), elH=document.getElementById('pcdH'),
+      elM=document.getElementById('pcdM'), elS=document.getElementById('pcdS');
+  if(elD) elD.textContent = pad(Math.floor(sec/86400));
+  if(elH) elH.textContent = pad(Math.floor((sec%86400)/3600));
+  if(elM) elM.textContent = pad(Math.floor((sec%3600)/60));
+  if(elS) elS.textContent = pad(sec%60);
+  /* mini mockup countdown */
+  var mnD=document.getElementById('mnD'), mnH=document.getElementById('mnH'), mnM=document.getElementById('mnM');
+  if(mnD) mnD.textContent = pad(Math.floor(sec/86400));
+  if(mnH) mnH.textContent = pad(Math.floor((sec%86400)/3600));
+  if(mnM) mnM.textContent = pad(Math.floor((sec%3600)/60));
+
+}
+
+/* --- SAVE FUNCTIONS --- */
+function savePromo() {
+  var t1 = document.getElementById('ds-ptitle1').value.trim();
+  var t2 = document.getElementById('ds-ptitle2').value.trim();
+  var desc = document.getElementById('ds-pdesc').value.trim();
+  var pdate = document.getElementById('ds-pdate').value.trim();
+  var ptime = document.getElementById('ds-ptime').value.trim() || '21:00';
+  var active = document.getElementById('ds-pactive').checked;
+
+  /* Apply to live page */
+  var titleEl = document.getElementById('promoTitle');
+  if(titleEl) titleEl.innerHTML = escHtml(t1||'Self Reward')+'<br><em>'+escHtml(t2||'Mulai 15 Ribuan')+'</em>';
+
+  var descEl = document.getElementById('promoDesc');
+  if(descEl) {
+    var sp = descEl.querySelector('.promo-desc-edit');
+    descEl.textContent = desc + ' ';
+    if(sp) descEl.appendChild(sp);
+  }
+  if(pdate) { setPromoEnd(pdate, ptime); updateCountdown(); }
+  setPromoStatusUI(active);
+
+  /* Get promo photo URLs */
+  var imgs = {};
+  for(var i=0;i<3;i++){
+    var inp = document.querySelector('.promo-photo-input[data-idx="'+i+'"]');
+    if(inp && inp.value.trim()) {
+      imgs['img'+i] = inp.value.trim();
+      var siteImg = document.getElementById('promoImg'+i);
+      if(siteImg) siteImg.src = inp.value.trim();
+    }
+  }
+
+  saveToDB(Object.assign({
+    promo_title: (t1||'Self Reward')+'|'+(t2||'Mulai 15 Ribuan'),
+    promo_desc: desc,
+    promo_end_date: pdate,
+    promo_end_time: ptime,
+    promo_active: active
+  }, imgs));
+  notify('Promo tersimpan!');
+}
+
+function saveProdukPhotos() {
+  var urls = photoData.produk.filter(function(p){return p.url.trim();}).map(function(p){return p.url.trim();});
+  saveToDB({ produk_photos: JSON.stringify(urls) });
+  updateSlideshowSection('produk', urls);
+  notify('Foto produk tersimpan! ('+urls.length+' foto)');
+}
+
+function saveTestiPhotos() {
+  var urls = photoData.testi.filter(function(p){return p.url.trim();}).map(function(p){return p.url.trim();});
+  saveToDB({ testi_photos: JSON.stringify(urls) });
+  updateSlideshowSection('testi', urls);
+  notify('Foto testimoni tersimpan! ('+urls.length+' foto)');
+}
+
+function saveToko() {
+  var wa = document.getElementById('ds-wa').value.trim().replace(/\D/g,'');
+  var jam = document.getElementById('ds-jam').value.trim();
+  var tagline = document.getElementById('ds-tagline').value.trim();
+  var desc = document.getElementById('ds-desc').value.trim();
+
+  if(wa) {
+    document.querySelectorAll('a[href*="wa.me"]').forEach(function(l) {
+      l.href = l.href.replace(/wa\.me\/\d+/, 'wa.me/'+wa);
+    });
+  }
+  var jamEl = document.getElementById('storeJam');
+  if(jamEl && jam) jamEl.textContent = jam;
+  var descEl = document.getElementById('heroDesc');
+  if(descEl && desc) descEl.textContent = desc;
+
+  saveToDB({ wa_number: wa, store_jam: jam, tagline: tagline, hero_desc: desc });
+  notify('Info toko tersimpan!');
+}
+
+/* --- UPDATE SLIDESHOW SECTION ON LIVE PAGE --- */
+function updateSlideshowSection(type, urls) {
+  var section = document.getElementById('slideshow-'+type);
+  var grid    = document.getElementById('slide-grid-'+type);
+  if(!grid) return;
+  if(section) section.style.display = urls.length > 0 ? '' : 'none';
+  grid.innerHTML = '';
+  urls.forEach(function(url) {
+    var item = document.createElement('div');
+    item.className = 'slide-item';
+    item.innerHTML = '<img src="'+escHtml(url)+'" loading="lazy" alt="">';
+    grid.appendChild(item);
+  });
+}
+
+/* --- LOAD SLIDESHOW FROM DB --- */
+function loadSlideshowFromDB(data) {
+  if(data && data.produk_photos) {
+    try {
+      var urls = JSON.parse(data.produk_photos);
+      if(urls && urls.length > 0) {
+        photoData.produk = urls.map(function(u){ return {url:u,caption:''}; });
+        updateSlideshowSection('produk', urls);
+      }
+    } catch(e){}
+  }
+  if(data && data.testi_photos) {
+    try {
+      var urls2 = JSON.parse(data.testi_photos);
+      if(urls2 && urls2.length > 0) {
+        photoData.testi = urls2.map(function(u){ return {url:u,caption:''}; });
+        updateSlideshowSection('testi', urls2);
+      }
+    } catch(e){}
+  }
+  /* Load visitor count */
+  loadVisitorCount();
+}
+
+/* --- DB STATUS INLINE --- */
+function dbStatusInline(msg) {
+  var el = document.getElementById('dbStatusInline');
+  if(el) el.textContent = msg;
+}
+
+/* == DRAG-TO-SCROLL FOR SLIDE TRACKS == */
+(function(){
+  function initDragScroll(el) {
+    if(!el) return;
+    var isDown = false, startX = 0, scrollLeft = 0;
+    el.addEventListener('mousedown', function(e) {
+      isDown = true; el.classList.add('dragging');
+      startX = e.pageX - el.offsetLeft;
+      scrollLeft = el.scrollLeft;
+    });
+    el.addEventListener('mouseleave', function() { isDown = false; el.classList.remove('dragging'); });
+    el.addEventListener('mouseup',    function() { isDown = false; el.classList.remove('dragging'); });
+    el.addEventListener('mousemove',  function(e) {
+      if(!isDown) return;
+      e.preventDefault();
+      var x = e.pageX - el.offsetLeft;
+      el.scrollLeft = scrollLeft - (x - startX) * 1.5;
+    });
+    /* touch */
+    var touchStartX = 0, touchScrollLeft = 0;
+    el.addEventListener('touchstart', function(e) {
+      touchStartX = e.touches[0].pageX;
+      touchScrollLeft = el.scrollLeft;
+    }, { passive: true });
+    el.addEventListener('touchmove', function(e) {
+      var dx = touchStartX - e.touches[0].pageX;
+      el.scrollLeft = touchScrollLeft + dx;
+    }, { passive: true });
+  }
+  function initAll() {
+    document.querySelectorAll('.slide-track').forEach(initDragScroll);
+  }
+  if(document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else {
+    initAll();
+  }
+})();
+
+/* scroll by arrow button */
+function slideScroll(type, dir) {
+  var el = document.getElementById('slide-grid-'+type);
+  if(el) el.scrollBy({ left: dir * 260, behavior: 'smooth' });
+}
+
+/* == VISITOR FARMING == */
+var VISITORS_TABLE = 'visitors';
+
+async function loadVisitorCount() {
+  if(!db) return;
+  try {
+    var res = await db.from(VISITORS_TABLE).select('id', { count: 'exact', head: true });
+    var n = res.count || 0;
+    var el = document.getElementById('vformCount');
+    if(el) el.textContent = (n > 0 ? n.toLocaleString('id-ID') : '0') + ' Bess';
+  } catch(e){ console.log('visitor count:', e); }
+}
+
+async function submitVisitor() {
+  var name  = (document.getElementById('vfName').value || '').trim();
+  var phone = (document.getElementById('vfPhone').value || '').replace(/\D/g,'');
+  var city  = (document.getElementById('vfCity').value || '').trim();
+  var errEl = document.getElementById('vformErr');
+  var okEl  = document.getElementById('vformOk');
+  var btn   = document.getElementById('vformSubmit');
+
+  /* validation */
+  errEl.textContent = '';
+  document.querySelectorAll('.vform-input').forEach(function(i){ i.classList.remove('err'); });
+
+  if(!name) {
+    errEl.textContent = 'Nama tidak boleh kosong.';
+    document.getElementById('vfName').classList.add('err');
+    return;
+  }
+  if(phone.length < 8) {
+    errEl.textContent = 'Nomor WA tidak valid (minimal 8 angka).';
+    document.getElementById('vfPhone').classList.add('err');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Mendaftar...';
+
+  /* check duplicate phone */
+  try {
+    if(db) {
+      var fullPhone = '62' + phone.replace(/^0/,'');
+      var dup = await db.from(VISITORS_TABLE).select('id').eq('phone', fullPhone);
+      if(dup.data && dup.data.length > 0) {
+        errEl.textContent = 'Nomor WA ini sudah pernah daftar!';
+        btn.disabled = false; btn.innerHTML = 'Daftar Sekarang <span style="margin-left:4px">\u2192</span>';
+        return;
+      }
+      var ins = await db.from(VISITORS_TABLE).insert({
+        name: name, phone: fullPhone, city: city || null,
+        source: 'website', created_at: new Date().toISOString()
+      });
+      if(ins.error) throw ins.error;
+    }
+    /* success */
+    document.getElementById('vfName').value = '';
+    document.getElementById('vfPhone').value = '';
+    document.getElementById('vfCity').value = '';
+    okEl.style.display = 'flex';
+    document.getElementById('vformOkMsg').textContent = 'Yeay '+name+'! Kamu sudah terdaftar. Nantikan promo spesial dari kami ya!';
+    btn.style.display = 'none';
+    loadVisitorCount();
+  } catch(err) {
+    errEl.textContent = 'Gagal daftar. Coba lagi ya.';
+    console.error('submitVisitor:', err);
+    btn.disabled = false;
+    btn.innerHTML = 'Daftar Sekarang <span style="margin-left:4px">\u2192</span>';
+  }
+}
+
+/* == VISITOR LIST IN DASHBOARD (tab Pengunjung) == */
+var visitorPage = 0;
+var visitorData = [];
+
+async function loadVisitorList() {
+  if(!db) return;
+  try {
+    var res = await db.from(VISITORS_TABLE)
+      .select('*').order('created_at', { ascending: false }).limit(50);
+    visitorData = res.data || [];
+    renderVisitorTable();
+    var countEl = document.getElementById('vformCount');
+    if(countEl) countEl.textContent = visitorData.length + '+' + ' Bess';
+  } catch(e){ console.error('loadVisitorList:', e); }
+}
+
+function renderVisitorTable() {
+  var tbody = document.getElementById('visitorTbody');
+  if(!tbody) return;
+  if(visitorData.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--t3);padding:24px">Belum ada pengunjung terdaftar</td></tr>';
+    return;
+  }
+  tbody.innerHTML = visitorData.map(function(v) {
+    var d = new Date(v.created_at);
+    var tgl = d.toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'2-digit' });
+    var waLink = 'https://wa.me/'+(v.phone||'')+'?text=Halo%20'+encodeURIComponent(v.name||'')+'%2C%20ada%20promo%20spesial%20buat%20kamu%20dari%20Buycollection!';
+    return '<tr>'
+      + '<td class="vt-name">'+escHtml(v.name||'-')+'</td>'
+      + '<td class="vt-phone"><a href="'+waLink+'" target="_blank" class="vt-wa-link">+'+escHtml(v.phone||'-')+'</a></td>'
+      + '<td class="vt-city">'+escHtml(v.city||'-')+'</td>'
+      + '<td class="vt-date">'+tgl+'</td>'
+      + '</tr>';
+  }).join('');
+}
+
+function exportVisitorCSV() {
+  if(!visitorData.length) return;
+  var rows = [['Nama','Nomor WA','Kota','Tanggal Daftar']];
+  visitorData.forEach(function(v) {
+    var d = new Date(v.created_at).toLocaleDateString('id-ID');
+    rows.push([v.name||'', v.phone||'', v.city||'', d]);
+  });
+  var csv = rows.map(function(r){ return r.map(function(c){ return '"'+String(c).replace(/"/g,'""')+'"'; }).join(','); }).join('\n');
+  var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'buycollection-pengunjung-'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click();
+}
+
+/* == SAMPLE PHOTOS FOR DASHBOARD INIT == */
+var SAMPLE_PRODUK_URLS = [
+  'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500&auto=format&fit=crop&q=80',
+  'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&auto=format&fit=crop&q=80',
+  'https://images.unsplash.com/photo-1554568218-0f1715e72254?w=500&auto=format&fit=crop&q=80',
+  'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=500&auto=format&fit=crop&q=80',
+  'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&auto=format&fit=crop&q=80',
+  'https://images.unsplash.com/photo-1551232864-3f0890e580d9?w=500&auto=format&fit=crop&q=80'
+];
+var SAMPLE_TESTI_URLS = [
+  'https://images.unsplash.com/photo-1516575334481-f85287c2c82d?w=500&auto=format&fit=crop&q=80',
+  'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=500&auto=format&fit=crop&q=80',
+  'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500&auto=format&fit=crop&q=80',
+  'https://images.unsplash.com/photo-1607082349566-187342175e2f?w=500&auto=format&fit=crop&q=80'
+];
+
+/* == EVENT MANAGER DASHBOARD JS == */
+var _editingEventId = null;
+
+function renderEventList() {
+  var el = document.getElementById('eventListEl');
+  if(!el) return;
+  el.innerHTML = '';
+  eventList.forEach(function(ev) {
+    var row = document.createElement('div');
+    row.className = 'ev-item' + (ev.active ? ' ev-active' : '');
+    row.innerHTML =
+      '<div class="ev-emoji">'+ev.emoji+'</div>'+
+      '<div class="ev-info">'+
+        '<div class="ev-name">'+escHtml(ev.name)+'</div>'+
+        '<div class="ev-date">'+escHtml(ev.date)+(ev.active?' &nbsp;<span class="ev-active-badge">Aktif</span>':'')+'</div>'+
+      '</div>'+
+      '<div class="ev-actions">'+
+        '<button class="ev-btn'+(ev.active?' ev-btn-on':'')+'" onclick="toggleEventActive(\''+ev.id+'\')" title="'+(ev.active?'Nonaktifkan':'Aktifkan')+'">'+
+          (ev.active?'&#10003;':'&#9675;')+'</button>'+
+        '<button class="ev-btn" onclick="editEvent(\''+ev.id+'\')" title="Edit">&#9999;</button>'+
+        '<button class="ev-btn ev-btn-del" onclick="deleteEvent(\''+ev.id+'\')" title="Hapus">&#10005;</button>'+
+      '</div>';
+    el.appendChild(row);
+  });
+  renderEventPreview();
+}
+
+function renderEventPreview() {
+  /* Update right panel mini banner */
+  var ev = getActiveEvent();
+  var banner = document.getElementById('prevEventBanner');
+  if(banner) banner.style.opacity = ev ? '1' : '.4';
+  if(ev) {
+    var el;
+    el = document.getElementById('prevEvEmoji'); if(el) el.textContent = ev.emoji||'\uD83C\uDF89';
+    el = document.getElementById('prevEvSub');   if(el) el.textContent = ev.label||'';
+    el = document.getElementById('prevEvName');  if(el) el.textContent = ev.name||'';
+    var target = parseDateDDMMYYYY(ev.date);
+    if(target) {
+      var diff = target - new Date();
+      var sec  = Math.max(0, Math.floor(diff/1000));
+      var el2;
+      el2 = document.getElementById('prevEvD'); if(el2) el2.textContent = pad2(Math.floor(sec/86400));
+      el2 = document.getElementById('prevEvH'); if(el2) el2.textContent = pad2(Math.floor((sec%86400)/3600));
+      el2 = document.getElementById('prevEvM'); if(el2) el2.textContent = pad2(Math.floor((sec%3600)/60));
+    }
+  }
+  /* event list in preview */
+  var listEl = document.getElementById('prevEventList');
+  if(!listEl) return;
+  listEl.innerHTML = '';
+  eventList.forEach(function(ev) {
+    var row = document.createElement('div');
+    row.className = 'prev-ev-row' + (ev.active?' is-active':'');
+    row.innerHTML =
+      (ev.active ? '<div class="prev-ev-dot"></div>' : '') +
+      '<span class="prev-ev-em">'+ev.emoji+'</span>'+
+      '<span class="prev-ev-nm">'+escHtml(ev.name)+'</span>'+
+      '<span class="prev-ev-dt">'+escHtml(ev.date)+'</span>';
+    listEl.appendChild(row);
+  });
+}
+
+function toggleEventActive(id) {
+  /* Only one active at a time */
+  eventList.forEach(function(ev) { ev.active = (ev.id === id) ? !ev.active : false; });
+  /* If we just turned one on, make sure only that one is on */
+  var anyActive = eventList.some(function(ev){ return ev.active; });
+  renderEventList();
+  tickEvent(); /* refresh banner immediately */
+  saveAllEventsToDB();
+  notify(anyActive ? 'Event aktif diperbarui!' : 'Semua event dinonaktifkan');
+}
+
+function editEvent(id) {
+  var ev = eventList.find(function(e){ return e.id===id; });
+  if(!ev) return;
+  _editingEventId = id;
+  document.getElementById('evEmoji').value       = ev.emoji||'';
+  document.getElementById('evLabel').value       = ev.label||'';
+  document.getElementById('evName').value        = ev.name||'';
+  document.getElementById('evDate').value        = ev.date||'';
+  document.getElementById('evCelebrate').value   = ev.celebrateMsg||'';
+  document.getElementById('evDaysBefore').value  = ev.showDaysBefore||7;
+  document.getElementById('eventEditForm').style.display = '';
+  document.getElementById('eventEditForm').scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+function addNewEvent() {
+  var newId = 'ev_' + Date.now();
+  eventList.push({
+    id: newId, emoji:'\uD83C\uDF89', label:'Menghitung hari menuju',
+    name:'Event Baru', date:'', active:false, showDaysBefore:7, celebrateMsg:'Hari H tiba!'
+  });
+  renderEventList();
+  editEvent(newId);
+}
+
+function saveEventEdit() {
+  if(!_editingEventId) return;
+  var ev = eventList.find(function(e){ return e.id===_editingEventId; });
+  if(!ev) return;
+  ev.emoji          = document.getElementById('evEmoji').value.trim() || '\uD83C\uDF89';
+  ev.label          = document.getElementById('evLabel').value.trim();
+  ev.name           = document.getElementById('evName').value.trim();
+  ev.date           = document.getElementById('evDate').value.trim();
+  ev.celebrateMsg   = document.getElementById('evCelebrate').value.trim();
+  ev.showDaysBefore = parseInt(document.getElementById('evDaysBefore').value)||7;
+  _editingEventId = null;
+  document.getElementById('eventEditForm').style.display = 'none';
+  renderEventList();
+  tickEvent();
+  saveEventToDB(ev);
+  notify('Event disimpan!');
+}
+
+function cancelEventEdit() {
+  _editingEventId = null;
+  document.getElementById('eventEditForm').style.display = 'none';
+}
+
+function deleteEvent(id) {
+  if(!confirm('Hapus event ini?')) return;
+  eventList = eventList.filter(function(ev){ return ev.id!==id; });
+  renderEventList();
+  /* delete from DB */
+  if(db) {
+    db.from('events').delete().eq('id', id).then(function(){
+      notify('Event dihapus');
+    }).catch(function(){ notify('Event dihapus (offline)'); });
+  }
+}
+
+/* == HOOK: init events panel when tab opened == */
+var _origSwitchDashTab = switchDashTab;
+switchDashTab = function(name, btn) {
+  _origSwitchDashTab(name, btn);
+  if(name === 'events') {
+    renderEventList();
+    loadEventsFromDB().then(renderEventList);
+  }
+};
 
 /* -- BOOT -- */
 initSupabase();
